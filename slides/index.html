@@ -45,20 +45,62 @@ header span{float:right;color:var(--accent)}
 .reveal aside{position:absolute;bottom:46px;left:78px;right:78px;border-left:4px solid var(--accent);padding-left:17px;letter-spacing:0;font:23px/1.3 Geist,Arial,sans-serif}
 .reveal svg{width:100%;margin:31px 0}
 svg rect{fill:var(--paper);stroke:var(--ink);stroke-width:2}
-svg text{fill:var(--ink);font:600 25px Geist,Arial,sans-serif;text-anchor:middle}
+svg text:not([font-size]){fill:var(--ink);font:600 25px Geist,Arial,sans-serif;text-anchor:middle}
 svg .role{fill:var(--accent)}
 svg .sub{fill:var(--muted);font:20px Geist,Arial,sans-serif}
 .edge{stroke:var(--accent);stroke-width:2.5;fill:none}
 .reveal pre{white-space:pre;margin:0;border-left:4px solid var(--accent);padding-left:23px;font:20px/22px 'Geist Mono',monospace}
 .reveal .controls,.reveal .progress{color:var(--accent)}
+
+.reveal .slides section svg[viewBox^="0 0 760"]{width:880px;height:405px;display:block;margin:8px auto}
 </style></head><body><main class="reveal"><div class="slides"><section class="dark">
     <header>MR CONTEXT &nbsp; / &nbsp; DESIGN PROPOSAL <span>01</span></header>
     <h2>Review the change<br>against <em>the promise.</em></h2><p class="lead">How a merge request can carry the intent behind a feature<br>and the decisions that shaped it.</p><aside>A field guide for developers and reviewing agents</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; THE MISSING REQUIREMENT <span>02</span></header>
-    <h2>“Cancel my next payment.”</h2><div class="rows"><div><b>The agreement</b><p>Skip one charge. Keep the rest of the schedule intact.</p></div><div><b>The implementation</b><p>The customer clicks Cancel. The entire series stops.</p></div><div><b>The blind spot</b><p>A test for the next charge passes. A reviewer reading only the diff may never ask about the following month.</p></div></div><aside>A requirement that disappears before coding may leave no trace in the diff.</aside></section>
+    <header>MR CONTEXT &nbsp; / &nbsp; THE HANDOFF <span>02</span></header>
+    <h2>The conversation the reviewer missed</h2><div class="rows"><div><b>Planning</b><p>An agent asks whether a five-person minimum is enough. You agree that managers must never infer a score by comparing reports.</p></div><div><b>Implementation</b><p>The dashboard hides small groups. Every individual report passes its tests.</p></div><div><b>Review</b><p>A fresh agent sees the threshold check in the diff. Where would it find the promise about comparisons?</p></div></div><aside>Carry the agreed outcome and the decisions that shaped it into review.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; THE MODEL <span>03</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; ANONYMOUS FEEDBACK <span>03</span></header>
+    <h2>What did the remote employee say?</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 337" role="img" aria-labelledby="sixth-response-title sixth-response-desc" style="background:#f5f5f5">
+<title id="sixth-response-title">Two anonymous reports reveal one score</title>
+<desc id="sixth-response-desc">The same five London responses appear in two groups. Multiplying the exact means by their counts gives totals of 45 and 40. The one remaining response is 5.</desc>
+<defs><marker id="sixth-response-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<text x="26" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#4f5d75">REPORT</text>
+<text x="329" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">RESPONDENTS</text>
+<text x="614" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">COUNT × MEAN</text>
+<text x="26" y="108" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="start" fill="#2d3142">Team</text>
+<circle cx="186" cy="89" r="7" fill="#2d3142"/>
+<path d="M172 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="243" cy="89" r="7" fill="#2d3142"/>
+<path d="M229 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="300" cy="89" r="7" fill="#2d3142"/>
+<path d="M286 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="357" cy="89" r="7" fill="#2d3142"/>
+<path d="M343 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="414" cy="89" r="7" fill="#2d3142"/>
+<path d="M400 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="471" cy="89" r="7" fill="#bf4520"/>
+<path d="M457 115q0 -16 14 -16t14 16Z" fill="none" stroke="#bf4520" stroke-width="2.5"/>
+<text x="614" y="108" font-family="Geist Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#2d3142">6 × 7.5 = 45</text>
+<text x="26" y="204" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="start" fill="#2d3142">London</text>
+<circle cx="186" cy="185" r="7" fill="#2d3142"/>
+<path d="M172 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="243" cy="185" r="7" fill="#2d3142"/>
+<path d="M229 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="300" cy="185" r="7" fill="#2d3142"/>
+<path d="M286 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="357" cy="185" r="7" fill="#2d3142"/>
+<path d="M343 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="414" cy="185" r="7" fill="#2d3142"/>
+<path d="M400 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<text x="614" y="204" font-family="Geist Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#2d3142">5 × 8 = 40</text>
+<path d="M25 148H735 M25 244H735" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="26" y="301" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="28" text-anchor="start" fill="#2d3142">One remote employee</text>
+<text x="614" y="301" font-family="Geist Mono,monospace" font-weight="600" font-size="26" text-anchor="middle" fill="#bf4520">45 − 40 = 5</text>
+</svg>
+<aside>All six answered. The manager knows the roster. Both reports clear the minimum of five.</aside></section>
+<section class="light">
+    <header>MR CONTEXT &nbsp; / &nbsp; THE MODEL <span>04</span></header>
     <h2>What should reach the reviewer?</h2><svg viewBox="0 0 1120 325" role="img" aria-labelledby="model-title model-desc">
     <title id="model-title">Three inputs to one review</title><desc id="model-desc">Intent, decisions and the diff give the reviewer distinct evidence.</desc>
     <defs><marker id="model-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
@@ -68,22 +110,22 @@ svg .sub{fill:var(--muted);font:20px Geist,Arial,sans-serif}
     <text x="153.0" y="38">Code and diff</text><text class="sub" x="153.0" y="70">What actually happens?</text></g><path class="edge" d="M310 272H566V162H788" marker-end="url(#model-tip)"/><g transform="translate(795,115)"><rect width="320" height="94" rx="5"/>
     <text x="160.0" y="38">Independent review</text><text class="sub" x="160.0" y="70">Compare and challenge</text></g></svg><aside>Carry the agreement and the reasons forward. Leave the full conversation behind.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; INTENT • DEFINITION <span>04</span></header>
-    <h2>What counts as intent?</h2><p class="lead">The problem, observable outcome and boundaries that define a correct change.</p><div class="rows"><div><b>Architecture test</b><p>Would this rule survive a complete rewrite? Two different solutions can satisfy the same intent.</p></div><div><b>Binding constraint</b><p>Preserve a contracted API or a required latency budget. A suggested database index is a design choice.</p></div></div><aside>The planning spec can expire once its agreement is captured.</aside></section>
+    <header>MR CONTEXT &nbsp; / &nbsp; INTENT • DEFINITION <span>05</span></header>
+    <h2>What counts as intent?</h2><p class="lead">The problem, observable outcome and boundaries that define a correct change.</p><div class="rows"><div><b>Architecture test</b><p>Would this rule survive a complete rewrite? Two different solutions can satisfy the same intent.</p></div><div><b>Binding constraint</b><p>The contract requires exact averages. The team can choose how to limit unsafe comparisons.</p></div></div><aside>The planning spec can expire once its agreement is captured.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; INTENT • CONTENTS <span>05</span></header>
-    <h2>Seven questions for the author</h2><div class="rows"><div><b>Purpose</b><p>Which problem should disappear, and for whom?</p></div><div><b>Scope</b><p>Which actors, dependencies and part of the feature belong to this MR?</p></div><div><b>Behavior</b><p>What should succeed, fail or change state?</p></div><div><b>Invariants</b><p>What must hold even under retries or races?</p></div><div><b>Acceptance</b><p>Which concrete examples demonstrate the rules?</p></div><div><b>Constraints</b><p>What existing behavior or binding limits must survive?</p></div><div><b>Non-goals</b><p>Which adjacent requests are deliberately excluded?</p></div></div></section>
+    <header>MR CONTEXT &nbsp; / &nbsp; INTENT • CONTENTS <span>06</span></header>
+    <h2>Seven questions for the author</h2><div class="rows"><div><b>Purpose</b><p>Which problem should disappear, and for whom?</p></div><div><b>Scope</b><p>Which actors, dependencies and part of the feature belong to this MR?</p></div><div><b>Behavior</b><p>What should succeed, fail or change state?</p></div><div><b>Invariants</b><p>What must hold across every combination of reports?</p></div><div><b>Acceptance</b><p>Which concrete examples demonstrate the rules?</p></div><div><b>Constraints</b><p>What existing behavior or binding limits must survive?</p></div><div><b>Non-goals</b><p>Which adjacent requests are deliberately excluded?</p></div></div></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; INTENT • BOUNDARIES <span>06</span></header>
-    <h2>What can we safely infer?</h2><div class="rows"><div><b>Explicit · INV-01</b><p>A successfully cancelled charge never executes. The approved ticket says so.</p></div><div><b>Derived · INV-02</b><p>Execution and cancellation cannot both succeed in a race. Otherwise INV-01 fails.</p></div><div><b>Open · DEC-04</b><p>What message should a repeat caller see? The agreement says nothing about it.</p></div></div><aside>One acceptance example cannot cover every timing. A general rule lets reviewers reason beyond the example.</aside></section>
+    <header>MR CONTEXT &nbsp; / &nbsp; INTENT • BOUNDARIES <span>07</span></header>
+    <h2>What can we safely infer?</h2><div class="rows"><div><b>Explicit · INV-02</b><p>The product owner requires anonymity across reports. The five-person rule alone cannot guarantee it.</p></div><div><b>Derived · AC-02</b><p>Reversing the order of requests cannot justify disclosing both totals. The same subtraction works.</p></div><div><b>Open · DEC-04</b><p>How should we explain a withheld report? The wording remains open. The privacy guarantee still applies.</p></div></div><aside>A concrete example illustrates one combination. The invariant invites the reviewer to try others.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; DECISIONS • DEFINITION <span>07</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; DECISIONS • DEFINITION <span>08</span></header>
     <h2>Which choices deserve a record?</h2><p class="lead">Keep a choice when knowing its rationale could change what a reviewer asks, challenges or recommends.</p><div class="rows"><div><b>Keep</b><p>Scope clarifications, rejected alternatives, trade-offs, assumptions, limitations, deferred work and unresolved questions.</p></div><div><b>Leave out</b><p>Routine renames, private reasoning, raw transcripts, secrets and abandoned debugging paths.</p></div></div><aside>Capture the stated reason while the conversation is still available.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; DECISIONS • HISTORY <span>08</span></header>
-    <h2>A change of mind leaves a trail</h2><div class="rows"><div><b>DEC-01 · scope</b><p>The product owner narrows series cancellation to one charge. Keep revision 1 in history. Confirm revision 2 and update REQ-02.</p></div><div><b>DEC-02 → DEC-03</b><p>The developer replaces a lock service with a version check to avoid a dependency. Conflicts may require retries.</p></div><div><b>Still uncertain</b><p>Does every worker check the version? An accepted decision can rest on an unverified assumption.</p></div></div><aside>Record who decided, what changed, why, and which rules are affected.</aside></section>
+    <header>MR CONTEXT &nbsp; / &nbsp; DECISIONS • HISTORY <span>09</span></header>
+    <h2>A change of mind leaves a trail</h2><div class="rows"><div><b>DEC-01 · scope</b><p>The product owner extends the agreement from isolated reports to everything a viewer can infer. Revision 2 adds INV-02.</p></div><div><b>DEC-02 → DEC-03</b><p>The developer replaces custom filters with predefined groups. Managers lose flexibility. The catalog is easier to inspect.</p></div><div><b>Still uncertain</b><p>Can someone combine the approved groups to reconstruct one response? A decision can rest on an untested assumption.</p></div></div><aside>Record who decided, what changed, why, and which rules are affected.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; WORKFLOW <span>09</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; WORKFLOW <span>10</span></header>
     <h2>One entry point for the engineer</h2><svg viewBox="0 0 1120 325" role="img" aria-labelledby="workflow-title workflow-desc">
     <title id="workflow-title">From planning to review</title><desc id="workflow-desc">The developer confirms intent before implementation. Review can reopen scope.</desc>
     <defs><marker id="workflow-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
@@ -93,108 +135,141 @@ svg .sub{fill:var(--muted);font:20px Geist,Arial,sans-serif}
     <text x="121.0" y="38">Implement</text><text class="sub" x="121.0" y="70">Log decisions</text></g><text class="role" x="704" y="83">PAIR</text><path class="edge" d="M825 162h41" marker-end="url(#workflow-tip)"/><g transform="translate(872,115)"><rect width="242" height="94" rx="5"/>
     <text x="121.0" y="38">Review</text><text class="sub" x="121.0" y="70">Intent + diff first</text></g><text class="role" x="993" y="83">REVIEWER</text><path class="edge" d="M993 209v65H415v-59" marker-end="url(#workflow-tip)"/><text class="sub" x="700" y="307">Material change → reconfirm scope</text></svg><aside>Proposed /mr-context modes · capture → update → publish. A skill needs host support to run automatically.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; WORKFLOW • CAPTURE <span>10</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; WORKFLOW • CAPTURE <span>11</span></header>
     <h2>Ask for judgment once</h2><div class="rows"><div><b>Before coding</b><p>Use the available plan, ticket and conversation. Show the outcome, exclusions and material conflicts. Ask the developer to confirm.</p></div><div><b>During coding</b><p>Record only consequential changes. Reconfirm changed requirements and retain their authority. Avoid asking about unchanged text.</p></div><div><b>Late capture</b><p>Disclose missing history. Label a reconstruction from code as draft until confirmed. It cannot reveal every omission.</p></div></div><aside>Engineers review the summary. The agent writes the YAML.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; WORKFLOW • STORAGE <span>11</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; WORKFLOW • STORAGE <span>12</span></header>
     <h2>The records travel with the MR</h2><div class="rows"><div><b>Working session</b><p>Keep private drafts outside tracked files. Publish an authorized early draft for handoffs across machines.</p></div><div><b>GitHub pilot</b><p>Put marked intent YAML in the PR body. Maintain one trusted-author decision comment. Preserve other edits.</p></div><div><b>GitLab option</b><p>Link an uploaded intent snapshot and update one MR note. Check permissions. Links can be replaced.</p></div><div><b>After merge</b><p>Retain history with the change. Retire local drafts. Promote lasting architecture policy separately.</p></div></div><aside>An external store adds access and retention work. Start with the host the team already uses.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; INDEPENDENT REVIEW <span>12</span></header>
-    <h2>Read the rationale second</h2><div class="rows"><div><b>01   Check intent</b><p>Map requirements to evidence and omissions. Exclude the later dashboard from the API review.</p></div><div><b>02   Inspect code</b><p>Trace the race through the background worker. Record technical concerns before reading the author’s justification.</p></div><div><b>03   Challenge</b><p>Read DEC-03. If a worker bypasses the version check, report the risk to INV-02. Ask about DEC-04 separately.</p></div></div><aside>Bind findings to the head SHA and both record digests. Recheck after changes. A hash cannot prove approval.</aside></section>
+    <header>MR CONTEXT &nbsp; / &nbsp; INDEPENDENT REVIEW <span>13</span></header>
+    <h2>Read the rationale second</h2><div class="rows"><div><b>01   Check intent</b><p>Look for direct disclosures and combinations that reveal a score. Check that safe groups still receive useful results.</p></div><div><b>02   Inspect code</b><p>Can one manager access the team report and both city reports? Try a roster split into groups of five, five and one.</p></div><div><b>03   Challenge</b><p>DEC-03 limits the menu. It cannot prove every available combination is safe. Check its assumption against INV-02.</p></div></div><aside>Bind findings to the head SHA and both record digests. Recheck after changes. A hash cannot prove approval.</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; EVIDENCE <span>13</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; INDEPENDENT REVIEW <span>14</span></header>
+    <h2>What happens with three reports?</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" role="img" aria-labelledby="three-reports-title three-reports-desc" style="background:#f5f5f5">
+<title id="three-reports-title">Three reports expose the eleventh score</title>
+<desc id="three-reports-desc">Three totals isolate one score. The whole team contributes 88 points, London 40 and Bristol 45, leaving 3 for the remote respondent.</desc>
+<defs><marker id="three-reports-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<text x="380" y="34" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">ALL ELEVEN RESPONDENTS</text>
+<text x="380" y="80" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="31" text-anchor="middle" fill="#2d3142">11 × 8 = 88 points</text>
+<path d="M50 123V106H710V123" fill="none" stroke="#4f5d75" stroke-width="1.8"/>
+<circle cx="80" cy="151" r="7" fill="#2d3142"/>
+<circle cx="140" cy="151" r="7" fill="#2d3142"/>
+<circle cx="200" cy="151" r="7" fill="#2d3142"/>
+<circle cx="260" cy="151" r="7" fill="#2d3142"/>
+<circle cx="320" cy="151" r="7" fill="#2d3142"/>
+<circle cx="380" cy="151" r="7" fill="#2d3142"/>
+<circle cx="440" cy="151" r="7" fill="#2d3142"/>
+<circle cx="500" cy="151" r="7" fill="#2d3142"/>
+<circle cx="560" cy="151" r="7" fill="#2d3142"/>
+<circle cx="620" cy="151" r="7" fill="#2d3142"/>
+<circle cx="680" cy="151" r="7" fill="#bf4520"/>
+<path d="M57 176v10h286v-10" fill="none" stroke="#2d3142" stroke-width="1.8"/>
+<text x="200.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">London</text>
+<text x="200.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">5 × 8 = 40</text>
+<path d="M357 176v10h286v-10" fill="none" stroke="#2d3142" stroke-width="1.8"/>
+<text x="500.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Bristol</text>
+<text x="500.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">5 × 9 = 45</text>
+<path d="M657 176v10h46v-10" fill="none" stroke="#bf4520" stroke-width="1.8"/>
+<text x="680.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#bf4520">Remote</text>
+<text x="680.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#bf4520">1 × ?</text>
+<path d="M30 282H730" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="380" y="329" font-family="Geist Mono,monospace" font-weight="600" font-size="31" text-anchor="middle" fill="#bf4520">88 − 40 − 45 = 3</text>
+</svg>
+<aside>No city differs from the team by just one person. Combining three reports still reveals the remote score.</aside></section>
+<section class="light">
+    <header>MR CONTEXT &nbsp; / &nbsp; EVIDENCE <span>15</span></header>
     <h2>Will more context actually help?</h2><div class="rows"><div><b>Prior work</b><p>OpenSpec records design choices. Entire links sessions to commits. Sticky comments keep updates in one place.</p></div><div><b>Reason for caution</b><p>The AGENTS.md study examined coding tasks. Whether targeted review context helps remains an open question.</p></div><div><b>Pilot</b><p>Compare the same diffs with neither record, each alone and both. Measure omissions caught, false alarms, cost, author effort and bias.</p></div></div><aside>Sources and study limits are in docs/research.md. A separate verification record is deferred.</aside></section>
 <section class="dark">
-    <header>MR CONTEXT &nbsp; / &nbsp; PILOT <span>14</span></header>
-    <h2>Can a fresh reviewer catch<br>the missing <em>second month?</em></h2><p class="lead">Start with one skill, two records and a known omission.<br>Keep what measurably improves the review.</p><aside>Appendix follows · Complete YAML examples for PAY-42</aside></section>
+    <header>MR CONTEXT &nbsp; / &nbsp; PILOT <span>16</span></header>
+    <h2>What can a manager learn<br>by opening <em>both?</em></h2><p class="lead">Start with one skill, two records and a known omission.<br>Keep what measurably improves the review.</p><aside>Appendix follows · Complete YAML examples for SURVEY-42</aside></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  PAY-42 <span>15</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  SURVEY-42 <span>17</span></header>
     <h2>intent.yaml <em>· 1 of 2</em></h2><pre>schema_version: 1
-change: PAY-42
+change: SURVEY-42
 revision: 2
 status: confirmed
-sources: [PAY-42, DEC-01]
-purpose: Let customers stop one upcoming charge without support.
+sources: [SURVEY-42, DEC-01]
+purpose: Let managers understand sentiment while protecting anonymity.
 scope:
-  actors: [payment owner]
-  this_mr: [cancel one scheduled occurrence via the API]
-  depends_on: [PAY-41 exposes the processing state]
-  later: [customer dashboard]
+  actors: [authorized managers]
+  this_mr: [aggregate reports for one closed survey]
+  depends_on: [SURVEY-41 supplies group membership]
+  later: [dashboard redesign]
 requirements:
   - id: REQ-01
     origin: explicit
-    source: PAY-42
-    rule: Only the owner can cancel before processing starts.
+    source: SURVEY-42
+    rule: Show counts and exact means for authorized, safe groups.
   - id: REQ-02
     origin: explicit
-    source: DEC-01
-    rule: Later occurrences keep their original schedule.
-invariants:</pre></section>
+    source: SURVEY-42
+    rule: Suppress results with fewer than five respondents.</pre></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  PAY-42 <span>16</span></header>
-    <h2>intent.yaml <em>· 2 of 2</em></h2><pre>  - id: INV-01
+    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  SURVEY-42 <span>18</span></header>
+    <h2>intent.yaml <em>· 2 of 2</em></h2><pre>invariants:
+  - id: INV-01
     origin: explicit
-    source: PAY-42
-    rule: A successfully cancelled occurrence never executes.
+    source: SURVEY-42
+    rule: Never return individual scores to any reporting role.
   - id: INV-02
-    origin: derived
-    source: INV-01
-    rule: Concurrent execution and cancellation cannot both succeed.
+    origin: explicit
+    source: DEC-01
+    rule: No role can uniquely infer a score from reports and known rosters.
 acceptance:
   - id: AC-01
     covers: [REQ-01, REQ-02, INV-01]
-    given: An owner has two scheduled charges.
-    when: The owner cancels the first.
-    then: The first never runs and the second stays scheduled.
+    given: A safe five-person group and a separate group of four.
+    when: An authorized manager requests both reports.
+    then: Show only the count and mean for the safe group of five.
   - id: AC-02
-    covers: [REQ-01]
-    given: Processing has started.
-    when: The owner attempts cancellation.
-    then: Reject the request and preserve the payment state.
-constraints: [Keep existing payment history readable.]
-non_goals: [Refunds, cancelling a series]
-open_questions: [&quot;Which message should a repeat caller see?&quot;]</pre></section>
+    covers: [INV-02]
+    given: All six respond and five are in London.
+    when: A manager requests both exact means in either order.
+    then: Withhold enough information to protect the sixth score.
+constraints: [Publish only exact aggregates, no administrator bypass]
+non_goals: [Individual performance assessment, arbitrary filter combinations]
+open_questions: [&quot;How should we explain a withheld report?&quot;]</pre></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  PAY-42 <span>17</span></header>
+    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  SURVEY-42 <span>19</span></header>
     <h2>decisions.yaml <em>· 1 of 2</em></h2><pre>schema_version: 1
-change: PAY-42
+change: SURVEY-42
 intent_revision: 2
 decisions:
   - id: DEC-01
     kind: scope_change
     status: accepted
     authority: product owner
-    source: Planning clarification for PAY-42
-    previous: Revision 1 covered the entire series.
-    decision: Cancel only the selected occurrence.
-    rationale: Customers need to skip one charge and keep the rest.
-    affects: [REQ-02, AC-01]
+    source: Planning clarification for SURVEY-42
+    previous: Revision 1 considered each report in isolation.
+    decision: Protect scores across all reports available to a viewer.
+    rationale: A manager can compare totals using known team rosters.
+    affects: [INV-02, AC-02]
   - id: DEC-02
     kind: technical
     status: superseded
     authority: developer
-    decision: Introduce a separate lock service.</pre></section>
+    decision: Reuse the unrestricted analytics filters.</pre></section>
 <section class="light">
-    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  PAY-42 <span>18</span></header>
-    <h2>decisions.yaml <em>· 2 of 2</em></h2><pre>    rationale: Serialize competing requests.
+    <header>MR CONTEXT &nbsp; / &nbsp; YAML APPENDIX  /  SURVEY-42 <span>20</span></header>
+    <h2>decisions.yaml <em>· 2 of 2</em></h2><pre>    rationale: Let managers explore results with existing controls.
     superseded_by: DEC-03
-    affects: [INV-02]
+    affects: [REQ-01, INV-02]
   - id: DEC-03
     kind: technical
     status: accepted
     authority: developer
-    decision: Use the existing version check.
-    rationale: Avoid another service dependency.
-    alternatives: [Separate lock service]
-    trade_off: Conflicts may require a retry.
-    assumption: Every execution path checks the same version.
-    affects: [INV-02]
+    decision: Limit reports to predefined groups.
+    rationale: A finite catalog makes combinations easier to review.
+    alternatives: [Unrestricted filters, noisy averages]
+    trade_off: Fewer breakdowns. Noise conflicts with exact reporting.
+    assumption: The approved catalog is safe when viewed together.
+    affects: [REQ-01, INV-02]
   - id: DEC-04
     kind: question
     status: open
     authority: unassigned
-    question: Which message should a repeat caller see?
-    affects: [REQ-01]</pre></section></div></main><script>/*!
+    question: How should we explain a withheld report?
+    affects: [REQ-02, INV-02]</pre></section></div></main><script>/*!
  * reveal.js 5.2.0
  * https://revealjs.com
  * MIT licensed

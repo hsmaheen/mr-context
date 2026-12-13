@@ -1,37 +1,37 @@
 schema_version: 1
-change: PAY-42
+change: SURVEY-42
 intent_revision: 2
 decisions:
   - id: DEC-01
     kind: scope_change
     status: accepted
     authority: product owner
-    source: Planning clarification for PAY-42
-    previous: Revision 1 covered the entire series.
-    decision: Cancel only the selected occurrence.
-    rationale: Customers need to skip one charge and keep the rest.
-    affects: [REQ-02, AC-01]
+    source: Planning clarification for SURVEY-42
+    previous: Revision 1 considered each report in isolation.
+    decision: Protect scores across all reports available to a viewer.
+    rationale: A manager can compare totals using known team rosters.
+    affects: [INV-02, AC-02]
   - id: DEC-02
     kind: technical
     status: superseded
     authority: developer
-    decision: Introduce a separate lock service.
-    rationale: Serialize competing requests.
+    decision: Reuse the unrestricted analytics filters.
+    rationale: Let managers explore results with existing controls.
     superseded_by: DEC-03
-    affects: [INV-02]
+    affects: [REQ-01, INV-02]
   - id: DEC-03
     kind: technical
     status: accepted
     authority: developer
-    decision: Use the existing version check.
-    rationale: Avoid another service dependency.
-    alternatives: [Separate lock service]
-    trade_off: Conflicts may require a retry.
-    assumption: Every execution path checks the same version.
-    affects: [INV-02]
+    decision: Limit reports to predefined groups.
+    rationale: A finite catalog makes combinations easier to review.
+    alternatives: [Unrestricted filters, noisy averages]
+    trade_off: Fewer breakdowns. Noise conflicts with exact reporting.
+    assumption: The approved catalog is safe when viewed together.
+    affects: [REQ-01, INV-02]
   - id: DEC-04
     kind: question
     status: open
     authority: unassigned
-    question: Which message should a repeat caller see?
-    affects: [REQ-01]
+    question: How should we explain a withheld report?
+    affects: [REQ-02, INV-02]

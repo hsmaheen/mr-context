@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 337" role="img" aria-labelledby="sixth-response-title sixth-response-desc" style="background:#f5f5f5">
+<title id="sixth-response-title">Two anonymous reports reveal one score</title>
+<desc id="sixth-response-desc">The same five London responses appear in two groups. Multiplying the exact means by their counts gives totals of 45 and 40. The one remaining response is 5.</desc>
+<defs><marker id="sixth-response-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<text x="26" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#4f5d75">REPORT</text>
+<text x="329" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">RESPONDENTS</text>
+<text x="614" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">COUNT × MEAN</text>
+<text x="26" y="108" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="start" fill="#2d3142">Team</text>
+<circle cx="186" cy="89" r="7" fill="#2d3142"/>
+<path d="M172 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="243" cy="89" r="7" fill="#2d3142"/>
+<path d="M229 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="300" cy="89" r="7" fill="#2d3142"/>
+<path d="M286 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="357" cy="89" r="7" fill="#2d3142"/>
+<path d="M343 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="414" cy="89" r="7" fill="#2d3142"/>
+<path d="M400 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="471" cy="89" r="7" fill="#bf4520"/>
+<path d="M457 115q0 -16 14 -16t14 16Z" fill="none" stroke="#bf4520" stroke-width="2.5"/>
+<text x="614" y="108" font-family="Geist Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#2d3142">6 × 7.5 = 45</text>
+<text x="26" y="204" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="start" fill="#2d3142">London</text>
+<circle cx="186" cy="185" r="7" fill="#2d3142"/>
+<path d="M172 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="243" cy="185" r="7" fill="#2d3142"/>
+<path d="M229 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="300" cy="185" r="7" fill="#2d3142"/>
+<path d="M286 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="357" cy="185" r="7" fill="#2d3142"/>
+<path d="M343 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="414" cy="185" r="7" fill="#2d3142"/>
+<path d="M400 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<text x="614" y="204" font-family="Geist Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#2d3142">5 × 8 = 40</text>
+<path d="M25 148H735 M25 244H735" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="26" y="301" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="28" text-anchor="start" fill="#2d3142">One remote employee</text>
+<text x="614" y="301" font-family="Geist Mono,monospace" font-weight="600" font-size="26" text-anchor="middle" fill="#bf4520">45 − 40 = 5</text>
+</svg>

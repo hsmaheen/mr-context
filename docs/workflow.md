@@ -36,4 +36,4 @@ Identify a managed section by a unique marker such as `<!-- mr-context:intent:v1
 * Distinguish satisfied, violated, unclear and outside this MR. Cite a rule ID and evidence. Separate clarification questions from defects. If context is absent, disclose the limit and continue the technical review.
 * Bind findings to the reviewed head SHA and digests of both records. Recheck after edits even when code is unchanged. A digest detects differences against a trusted baseline. It cannot prove who approved the text.
 
-For PAY-42, a worker that executes without rechecking state can violate INV-02 despite DEC-03. A missing dashboard belongs to a later MR. The unanswered repeat-call message belongs in a question.
+For SURVEY-42, compare the six-person team mean (7.5) with the London subset mean (8 across five responses). A viewer who knows the roster can infer the remaining score of 5. Report this against INV-02 even if both groups appear in the catalog accepted in DEC-03. A later dashboard redesign is outside scope. Treat the wording of a suppression message as an open question unless it discloses protected information.

@@ -92,13 +92,13 @@ footer a{float:none;display:block;margin-bottom:14px}}
 <body id="top">
 <div class="bar"><div><a class="brand" href="#top"><span>↳</span> MR Context</a><span class="label">Engineering notes</span><button id="theme" type="button">Switch theme</button></div><i aria-hidden="true"></i></div>
 <header>
-<div class="meta">Essay 01 &nbsp; / &nbsp; Code review &nbsp; / &nbsp; 18 min read</div>
+<div class="meta">Essay 01 &nbsp; / &nbsp; Code review &nbsp; / &nbsp; 20 min read</div>
 <h1>What the Diff<br><em>Doesn’t Tell You</em></h1>
 <p>Preserving intent and engineering decisions in agent-driven software development.</p>
 </header>
 <main>
 <nav aria-label="Contents"><small>In this essay</small><details><summary>Contents · 12 chapters</summary></details>
-<a href="#a-perfectly-reasonable-cancellation"><span>01</span>A perfectly reasonable cancellation</a>
+<a href="#the-conversation-the-reviewer-never-saw"><span>01</span>The conversation the reviewer never saw</a>
 <a href="#what-the-reviewer-inherits"><span>02</span>What the reviewer inherits</a>
 <a href="#why-we-hesitated-to-commit-the-spec"><span>03</span>Why we hesitated to commit the spec</a>
 <a href="#what-exactly-is-intent"><span>04</span>What exactly is intent?</a>
@@ -109,70 +109,92 @@ footer a{float:none;display:block;margin-bottom:14px}}
 <a href="#how-little-can-we-ask-of-the-engineer"><span>09</span>How little can we ask of the engineer?</a>
 <a href="#could-a-better-briefing-make-a-worse-reviewer"><span>10</span>Could a better briefing make a worse reviewer?</a>
 <a href="#the-part-were-leaving-out"><span>11</span>The part we’re leaving out</a>
-<a href="#back-to-may"><span>12</span>Back to May</a>
+<a href="#back-to-the-sixth-response"><span>12</span>Back to the sixth response</a>
 </nav>
 <article>
-<h2 id="a-perfectly-reasonable-cancellation"><small>01 / 12</small>A perfectly reasonable cancellation</h2>
-<p>In March, a customer asks to skip April’s payment. In April, the payment doesn’t run. The first sign that anything went wrong arrives in May, when that payment doesn’t run either.</p>
-<p>Imagine reviewing the change that made this possible. The title of the merge request reads “Allow customers to cancel scheduled payments.” The code checks that the caller owns the schedule. It refuses to cancel a payment that’s already processing. Otherwise, it marks the schedule as cancelled. The test advances the clock past April’s due date and checks that no money moved.</p>
-<p>What would you write in your review?</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 302" role="img" aria-labelledby="two-calendars-title two-calendars-desc" style="background:#f5f5f5">
-<title id="two-calendars-title">Two calendars, one difference</title>
-<desc id="two-calendars-desc">Two payment timelines agree through April. In May the customer expects a charge, while the implementation skips it.</desc>
-<defs><marker id="two-calendars-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
-<text x="253" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">MARCH</text>
-<text x="440" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">APRIL</text>
-<text x="627" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#bf4520">MAY</text>
-<text x="22" y="109" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">Agreed</text>
-<path d="M172 102H709" fill="none" stroke="#bfc0c0" stroke-width="1"/>
-<circle cx="253" cy="102" r="7" fill="#2d3142"/>
-<text x="253" y="146" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Charged</text>
-<path d="M428 90l24 24M452 90l-24 24" fill="none" stroke="#2d3142" stroke-width="4"/>
-<text x="440" y="146" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Skipped</text>
-<circle cx="627" cy="102" r="7" fill="#bf4520"/>
-<text x="627" y="146" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#bf4520">Charged</text>
-<text x="22" y="229" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">Shipped</text>
-<path d="M172 222H709" fill="none" stroke="#bfc0c0" stroke-width="1"/>
-<circle cx="253" cy="222" r="7" fill="#2d3142"/>
-<text x="253" y="266" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Charged</text>
-<path d="M428 210l24 24M452 210l-24 24" fill="none" stroke="#2d3142" stroke-width="4"/>
-<text x="440" y="266" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Skipped</text>
-<path d="M615 210l24 24M639 210l-24 24" fill="none" stroke="#bf4520" stroke-width="4"/>
-<text x="627" y="266" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#bf4520">Skipped</text>
-<path d="M22 173H738" fill="none" stroke="#bfc0c0" stroke-width="1"/>
-</svg><figcaption>Figure 1. A test that ends in April cannot tell these two outcomes apart.</figcaption></figure>
-<p>There’s a question hiding in the word <em>payment</em>. Did the customer cancel one occurrence or the arrangement that produces all future occurrences? The code gives a very precise answer. The person who asked for the feature gave a different one.</p>
-<p>In this fictional project, the original ticket actually called for cancelling the whole series. During planning, the product owner explained why customers were contacting support. They wanted to skip a month without having to set everything up again. The team changed the scope. Someone said, “Leave the rest of the schedule alone.” Everyone in the conversation understood.</p>
-<p>Now imagine the implementation agent got that detail wrong. The reviewer never saw the conversation. Even a conscientious reviewer who opened the original ticket might find evidence that the code was right.</p>
-<p>That’s the problem we set out to solve.</p>
+<h2 id="the-conversation-the-reviewer-never-saw"><small>01 / 12</small>The conversation the reviewer never saw</h2>
+<p>You’ve spent an hour working through a feature with a coding agent. Halfway through, it asks a question that makes you reconsider the plan. You explain why the obvious solution won’t work. The agent suggests an alternative. You agree, it writes the code, and you open a merge request.</p>
+<p>Then you ask a second agent to review it.</p>
+<p>That reviewer can read every line of code you changed. <strong>How would it know what made you change your mind?</strong></p>
+<p>A good review depends on the answer. Sometimes the most important thing to check is a requirement that came up once, thirty minutes into a conversation. If the author overlooks it, the implementation and the tests can agree perfectly with each other. The reviewer has to spot something missing from both.</p>
+<p>We wanted to know how little of that hour we could carry forward and still give a fresh reviewer a fair shot. We settled on two things worth trying — the <strong>intent</strong> the team agreed on and a <strong>decision log</strong> explaining the choices that shaped the work.</p>
+<p>To see why we need both, take the reviewer’s seat for a moment. The feature on your screen promises anonymous employee feedback.</p>
+<h3 id="the-sixth-response">The sixth response</h3>
+<p>A manager opens the results of an anonymous employee survey. The question is simple. “On a scale of one to ten, how supported do you feel at work?”</p>
+<p>All six people on the team answered. The average is 7.5.</p>
+<p>The manager switches to the London view. Five responses, average 8. The manager knows the team well. Five people work in London. One works remotely.</p>
+<p>What did the remote employee say?</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 337" role="img" aria-labelledby="sixth-response-title sixth-response-desc" style="background:#f5f5f5">
+<title id="sixth-response-title">Two anonymous reports reveal one score</title>
+<desc id="sixth-response-desc">The same five London responses appear in two groups. Multiplying the exact means by their counts gives totals of 45 and 40. The one remaining response is 5.</desc>
+<defs><marker id="sixth-response-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<text x="26" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#4f5d75">REPORT</text>
+<text x="329" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">RESPONDENTS</text>
+<text x="614" y="38" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">COUNT × MEAN</text>
+<text x="26" y="108" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="start" fill="#2d3142">Team</text>
+<circle cx="186" cy="89" r="7" fill="#2d3142"/>
+<path d="M172 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="243" cy="89" r="7" fill="#2d3142"/>
+<path d="M229 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="300" cy="89" r="7" fill="#2d3142"/>
+<path d="M286 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="357" cy="89" r="7" fill="#2d3142"/>
+<path d="M343 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="414" cy="89" r="7" fill="#2d3142"/>
+<path d="M400 115q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="471" cy="89" r="7" fill="#bf4520"/>
+<path d="M457 115q0 -16 14 -16t14 16Z" fill="none" stroke="#bf4520" stroke-width="2.5"/>
+<text x="614" y="108" font-family="Geist Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#2d3142">6 × 7.5 = 45</text>
+<text x="26" y="204" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="start" fill="#2d3142">London</text>
+<circle cx="186" cy="185" r="7" fill="#2d3142"/>
+<path d="M172 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="243" cy="185" r="7" fill="#2d3142"/>
+<path d="M229 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="300" cy="185" r="7" fill="#2d3142"/>
+<path d="M286 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="357" cy="185" r="7" fill="#2d3142"/>
+<path d="M343 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<circle cx="414" cy="185" r="7" fill="#2d3142"/>
+<path d="M400 211q0 -16 14 -16t14 16Z" fill="none" stroke="#2d3142" stroke-width="2.5"/>
+<text x="614" y="204" font-family="Geist Mono,monospace" font-weight="400" font-size="24" text-anchor="middle" fill="#2d3142">5 × 8 = 40</text>
+<path d="M25 148H735 M25 244H735" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="26" y="301" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="28" text-anchor="start" fill="#2d3142">One remote employee</text>
+<text x="614" y="301" font-family="Geist Mono,monospace" font-weight="600" font-size="26" text-anchor="middle" fill="#bf4520">45 − 40 = 5</text>
+</svg><figcaption>Figure 1. The manager learns an individual score from two reports that each clear the five-person threshold.</figcaption></figure>
+<p>The dashboard never displayed an individual response. Nobody bypassed an access check. The manager used two ordinary views, both available from the same menu.</p>
+<p>Now imagine reviewing the code that made this possible. It checks that the manager has access to the group. It suppresses results below five respondents. It returns just a count and an exact mean. The tests cover four people, five people and a manager trying to view someone else’s team. All of them pass.</p>
+<p><strong>Where would you leave a review comment?</strong></p>
+<p>There’s no suspicious line that prints a name next to a score. The disclosure lives in the relationship between two correct calculations. Statisticians call this a <em>differencing attack</em>. The trick is that the five London scores, whatever their values, contribute exactly the same amount to both totals. Subtract 40 from 45 and only one score remains.</p>
+<p>In our fictional project, someone raised this very concern while planning the feature. By the time the change reached review, that conversation was gone.</p>
 <h2 id="what-the-reviewer-inherits"><small>02 / 12</small>What the reviewer inherits</h2>
-<p>We’ll use <em>merge request</em>, or MR, for the change under review. On GitHub, that’s a pull request. The reviewer might be a person, an agent, or one followed by the other. In each case, the handoff is surprisingly uneven.</p>
-<p>The author can remember a product owner correcting a sentence, an engineer pointing out an older consumer, and a proposal abandoned after ten minutes of discussion. The reviewer gets a diff, some surrounding code and whatever made it into the description. A generated summary might say “Cancels the schedule to prevent future charges.” That accurately describes the bug.</p>
+<p>Look at the same handoff from the author’s side. What could they have put in the merge request (MR), or pull request on GitHub, to help a reviewer spot the disclosure?</p>
+<p>In the original ticket, SURVEY-42, the product owner asked for anonymous feedback reports with a minimum of five responses. An engineer asked whether the existing analytics filters would do. That prompted a clarification. A manager must never be able to reconstruct a person’s score by comparing reports, even when every group is large enough to display.</p>
+<p>The author heard that clarification. The reviewer saw a ticket, a diff and a generated summary saying “Enforces the five-response minimum for anonymous reporting.” Every word about the threshold was accurate.</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" role="img" aria-labelledby="handoff-title handoff-desc" style="background:#f5f5f5">
 <title id="handoff-title">What survives the handoff?</title>
-<desc id="handoff-desc">Ticket, clarification and implementation feed the author’s work. Only the implementation travels through a diff-only handoff.</desc>
+<desc id="handoff-desc">The ticket and code reach the reviewer. The clarification about comparing groups stays in the conversation.</desc>
 <defs><marker id="handoff-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
 <text x="23" y="35" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#4f5d75">INPUTS</text>
 <text x="603" y="35" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">REVIEWER</text>
 <text x="23" y="80" font-family="Geist,Arial,sans-serif" font-weight="600" font-size="22" text-anchor="start" fill="#2d3142">Ticket</text>
-<text x="23" y="108" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Cancel the series</text>
+<text x="23" y="108" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Five or more</text>
 <path d="M260 90H461" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#handoff-tip)"/>
 <text x="482" y="97" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#2d3142">Original scope</text>
 <text x="23" y="178" font-family="Geist,Arial,sans-serif" font-weight="600" font-size="22" text-anchor="start" fill="#2d3142">Conversation</text>
-<text x="23" y="206" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Skip one month</text>
+<text x="23" y="206" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Protect across views</text>
 <path d="M260 188H378" fill="none" stroke="#bf4520" stroke-width="1.8" stroke-dasharray="6 6"/>
 <path d="M372 181l14 14M386 181l-14 14" fill="none" stroke="#bf4520" stroke-width="3"/>
 <text x="482" y="195" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="start" fill="#bf4520">Missing clarification</text>
 <text x="23" y="276" font-family="Geist,Arial,sans-serif" font-weight="600" font-size="22" text-anchor="start" fill="#2d3142">Diff</text>
-<text x="23" y="304" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Stop the schedule</text>
+<text x="23" y="304" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Check group size</text>
 <path d="M260 286H461" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#handoff-tip)"/>
 <text x="482" y="293" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#2d3142">Implemented behavior</text>
-</svg><figcaption>Figure 2. The change in scope can disappear even when the implementation summary is accurate.</figcaption></figure>
-<p>A skilled reviewer might spot the ambiguity and ask about it. But consider what we’re asking of them. For every plausible interpretation in the code, they have to imagine which other interpretation the team might have agreed on. No amount of access to the changed lines can settle that question.</p>
+</svg><figcaption>Figure 2. An accurate summary of the implementation can still omit the most important agreement.</figcaption></figure>
+<p>A reviewer familiar with disclosure risks might catch the problem on sight. Another might ask whether an administrator can see smaller groups or whether the scores are rounded. Those are excellent questions. But why make every reviewer rediscover a constraint the team already established?</p>
 <p>We need a reference independent of the implementation. Our first thought was to give the reviewer the spec.</p>
 <h2 id="why-we-hesitated-to-commit-the-spec"><small>03 / 12</small>Why we hesitated to commit the spec</h2>
 <p>There’s a great deal to like about keeping a specification next to the code. You can see changes in the same review, check out a previous version and assign responsibility for keeping it current. If a team maintains an API contract that other systems rely on, those properties are worth paying for.</p>
-<p>Our working document looked different. It included a proposed service, a list of files to inspect, a sketch of a database change and two possible meanings of cancellation. Some of that material had a useful life of about an afternoon. What promise would we be making to the next engineer who found the document a year later?</p>
+<p>Our working document looked different. It included a sketch of the dashboard, a proposed database query, a list of filters, and two competing ideas about how much flexibility managers needed. Some of that material had a useful life of about an afternoon. What promise would we be making to the next engineer who found the document a year later?</p>
 <p><a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html">Birgitta Böckeler’s comparison of spec-driven tools</a> gave us language for the distinction. A team can write a spec first, keep it as an anchor for future work, or go further and treat it as the source from which software is generated. <a href="https://github.com/github/spec-kit/blob/main/spec-driven.md">Spec Kit</a> explores evolving specifications. <a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md">OpenSpec</a> separates the description of the current system from archived changes. Each approach asks the team to decide what should remain authoritative.</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" role="img" aria-labelledby="lifetimes-title lifetimes-desc" style="background:#f5f5f5">
 <title id="lifetimes-title">The lifetime of each record</title>
@@ -201,35 +223,36 @@ footer a{float:none;display:block;margin-bottom:14px}}
 <circle cx="320" cy="259" r="7" fill="#2d3142"/>
 </svg><figcaption>Figure 3. A document can stay useful as history long after it stops describing the current product.</figcaption></figure>
 <p><a href="https://x.com/poteto/status/2128593148456898836">Lauren’s warning about unstructured text in codebases</a> sharpened another question. What happens when an agent reads all this material? A <a href="https://arxiv.org/abs/2602.11988">study of repository context files</a> found no general improvement in coding task success and reported higher inference costs. It studied agents implementing changes. Whether a reviewer benefits from the agreement for one specific change remains an open question.</p>
-<p>We’d been treating two decisions as one. We can preserve why a team made a change without routinely loading that history into every future agent’s context. For our payment example, the reviewer needs the sentence about May. They can manage without the abandoned database sketch.</p>
+<p>We’d been treating two decisions as one. We can preserve why a team made a change without routinely loading that history into every future agent’s context. For our survey, the reviewer needs the sentence about comparing groups. They can manage without the abandoned database sketch.</p>
 <h2 id="what-exactly-is-intent"><small>04 / 12</small>What exactly is intent?</h2>
 <blockquote class="definition"><small>Feature intent</small>
 <p>A description of the problem being solved, the desired observable behavior, and the boundaries within which that behavior must hold, independent of how it is implemented.</p>
 </blockquote>
-<p>Each part earns its place. The <strong>problem</strong> is that customers have to call support to skip a payment. If we give them a form that opens a support ticket, we’ve added a cancellation button and left the problem intact. The <strong>observable behavior</strong> is that April’s charge goes away. The <strong>boundary</strong> is that May’s charge stays put.</p>
-<p>Implementation independence protects the reviewer’s freedom to accept a good alternative. One engineer might store a skipped date. Another might create individual occurrences in advance and cancel a single row. If both preserve the agreement, a reviewer needs a separate engineering reason to prefer one.</p>
+<p>Each part earns its place. The <strong>problem</strong> is that managers need candid feedback and employees need to trust the survey. The <strong>observable behavior</strong> is that an authorized manager sees a count and an exact mean for a safe group. The <strong>boundary</strong> is what that same manager can learn by going back to the menu and choosing another report.</p>
+<p>Suppose an agent responded to the privacy concern by suppressing every result. It would protect the sixth employee beautifully. It would also make the product useless. Capturing the positive outcome alongside the constraint gives a reviewer grounds to reject that solution, too.</p>
+<p>Implementation independence leaves room for different designs. One team could offer a small set of carefully checked reports. Another could support a larger set and withhold unsafe combinations. Each would have to show that its approach protects individuals and still gives managers useful information.</p>
 <p>Here’s the question we use when extracting intent from a plan.</p>
 <p><strong>If we replaced the entire implementation tomorrow, would this requirement still need to hold?</strong></p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="intent-title intent-desc" style="background:#f5f5f5">
 <title id="intent-title">Extract the outcome from the plan</title>
-<desc id="intent-desc">A plan divides into a durable outcome, skip April and keep May, and a replaceable approach, setting a flag on one row.</desc>
+<desc id="intent-desc">A plan splits into the obligation to protect scores across reports and one approach, a fixed menu of groups.</desc>
 <defs><marker id="intent-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
-<text x="380" y="43" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="middle" fill="#2d3142">“Flag the April row so May stays scheduled.”</text>
+<text x="380" y="43" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="middle" fill="#2d3142">“Use a fixed menu to protect scores across reports.”</text>
 <path d="M380 70V111H194V153" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#intent-tip)"/>
 <path d="M380 111H566V153" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#intent-tip)"/>
 <rect x="24" y="159" width="340" height="145" rx="4" stroke="#bf4520" stroke-width="1.7" fill="#f5f5f5"/>
 <text x="194" y="192" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#bf4520">INTENT</text>
-<text x="194" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#bf4520">Keep May scheduled</text>
+<text x="194" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#bf4520">Protect individual scores</text>
 <text x="194" y="274" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="19" text-anchor="middle" fill="#4f5d75">Required across designs</text>
 <rect x="396" y="159" width="340" height="145" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
 <text x="566" y="192" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#2d3142">APPROACH</text>
-<text x="566" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#2d3142">Flag one row</text>
+<text x="566" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#2d3142">Offer a fixed menu</text>
 <text x="566" y="274" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="19" text-anchor="middle" fill="#4f5d75">Replaceable design</text>
 </svg><figcaption>Figure 4. A single sentence in the plan can contain both a promise and a possible design.</figcaption></figure>
-<p>Sometimes a technical detail survives that question. A partner may require an existing wire format. A database index suggested to improve response time usually doesn’t survive it. If a latency budget was actually agreed, preserve the budget and its measurement conditions. Let the implementer choose the index.</p>
+<p>Sometimes a technical constraint survives that question. In this fictional company the contract requires exact published averages. Adding random noise to those averages would break that agreement. A dropdown menu, on the other hand, is replaceable. It belongs in the design discussion.</p>
 <h2 id="seven-questions-behind-a-small-record"><small>05 / 12</small>Seven questions behind a small record</h2>
-<p>We started with acceptance criteria. They’re concrete, easy to discuss and often already available in the ticket. In our example, “Given a scheduled charge, when its owner cancels it, then it never executes” sounds like a perfectly useful criterion. It still lets the faulty implementation through.</p>
-<p>Adding May to the example fixes that particular blind spot. A general rule about preserving later occurrences also covers June, a customer cancelling a different month, and schedules whose next date hasn’t been generated yet. We want the reviewer to have both the example and the rule that makes it useful.</p>
+<p>We started with acceptance criteria. They’re concrete, easy to discuss and often already in the ticket. Try reviewing the opening example against three of them. Suppress four responses. Release a safe group of five. Never display an individual row.</p>
+<p>Our faulty implementation passes all three. Adding a test for the London comparison catches this particular error. But what about a team spread across three offices? A general rule gives the reviewer a reason to keep exploring after the example passes.</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -241,101 +264,102 @@ footer a{float:none;display:block;margin-bottom:14px}}
 <tbody>
 <tr class="odd">
 <td>Purpose</td>
-<td>What problem should disappear?</td>
-<td>The customer can skip a charge without support.</td>
+<td>What do people need?</td>
+<td>Managers can understand sentiment and employees can answer candidly.</td>
 </tr>
 <tr class="even">
 <td>Scope</td>
-<td>Who can do what in this MR?</td>
-<td>The owner uses the API. The dashboard follows later.</td>
+<td>Which people and reports are in play?</td>
+<td>Authorized viewers of one closed survey. The dashboard redesign comes later.</td>
 </tr>
 <tr class="odd">
 <td>Behavior</td>
-<td>What should succeed or fail?</td>
-<td>Refuse cancellation once processing starts.</td>
+<td>What should a manager see?</td>
+<td>Counts and exact means for safe groups. Suppression below five respondents.</td>
 </tr>
 <tr class="even">
 <td>Invariants</td>
-<td>What must hold across every path?</td>
-<td>A successfully cancelled charge never executes.</td>
+<td>What must hold across all permitted views?</td>
+<td>No direct disclosure or unique reconstruction of a score, even for administrators.</td>
 </tr>
 <tr class="odd">
 <td>Acceptance</td>
-<td>Which example would distinguish two solutions?</td>
-<td>April is skipped and May stays scheduled.</td>
+<td>What would distinguish two solutions?</td>
+<td>Request both the team and London views, in either order.</td>
 </tr>
 <tr class="even">
 <td>Constraints</td>
-<td>What must remain compatible?</td>
-<td>Existing payment history stays readable.</td>
+<td>Which limits bind the design?</td>
+<td>Published figures must be exact.</td>
 </tr>
 <tr class="odd">
 <td>Non-goals</td>
-<td>What have we deliberately excluded?</td>
-<td>Refunds and cancelling the whole series.</td>
+<td>What are we deliberately excluding?</td>
+<td>Individual performance reviews and arbitrary filter combinations.</td>
 </tr>
 </tbody>
 </table></div>
-<p>These are prompts for reading the spec. A one-line correction may need only a rule and an example. A feature spanning three MRs needs extra care. A reviewer looking at the API should know the processing state comes from an earlier change and the dashboard belongs to a later one. Otherwise a correct review of the whole feature becomes an unfair review of this MR.</p>
-<p>We also need to say how we know each rule. Our ticket explicitly says a successfully cancelled charge never executes. From that we can derive that two concurrent attempts to cancel and execute the same charge cannot both succeed. If they did, the original promise would be false. We can’t use the same reasoning to require an email receipt. That might be a good product idea. It needs a decision.</p>
+<p>These are prompts for reading the spec. A small change may need only a rule and an example. Here the scope deserves special care. We assume the manager knows the group rosters and that each employee answers once in a closed survey. We want to prevent a viewer from deducing an exact score from that knowledge and the reports they can access. A claim about every possible outside source of information would go much further than this agreement.</p>
+<p>We also need to say how we know each rule. The five-person minimum comes from the ticket. The rule about reconstruction comes from the product owner’s clarification. Both are <strong>explicit</strong>. It would be a mistake to mark the second rule as a logical consequence of the first. Our opening example proves otherwise.</p>
+<p>One implication we <em>can</em> derive is that the order of the requests cannot justify disclosing both totals. Subtraction works whichever report the manager opened first. By contrast, we can’t deduce the exact wording that should appear in place of a withheld report. That remains a question.</p>
 <h3 id="why-yaml">Why YAML?</h3>
-<p>A paragraph would explain April and May perfectly well. We wanted a reviewing agent to be able to point to the same rule as a developer, link an example to it and detect when a new revision changed the agreement. Stable identifiers and a small common structure buy us that. We chose YAML because people can read the result in a review without much punctuation. JSON could represent the same information.</p>
-<p>Here’s the confirmed record for our fictional ticket, PAY-42. Notice the source of the second requirement. The original ticket alone couldn’t support it.</p>
+<p>A paragraph would explain the London comparison perfectly well. We wanted a reviewing agent to be able to point to the same rule as a developer, link an example to it and detect when a new revision changed the agreement. Stable identifiers and a small common structure buy us that. We chose YAML because people can read the result in a review without much punctuation. JSON could represent the same information.</p>
+<p>Here’s the confirmed agreement for SURVEY-42. Notice where the second invariant comes from. The ticket alone couldn’t support it.</p>
 <div class="listing"><div>intent.yaml<button type="button" class="copy" aria-live="polite">Copy YAML</button></div>
 <pre tabindex="0"><code><span>schema_version:</span> 1
-<span>change:</span> PAY-42
+<span>change:</span> SURVEY-42
 <span>revision:</span> 2
 <span>status:</span> confirmed
-<span>sources:</span> [PAY-42, DEC-01]
-<span>purpose:</span> Let customers stop one upcoming charge without support.
+<span>sources:</span> [SURVEY-42, DEC-01]
+<span>purpose:</span> Let managers understand sentiment while protecting anonymity.
 <span>scope:</span>
-  <span>actors:</span> [payment owner]
-  <span>this_mr:</span> [cancel one scheduled occurrence via the API]
-  <span>depends_on:</span> [PAY-41 exposes the processing state]
-  <span>later:</span> [customer dashboard]
+  <span>actors:</span> [authorized managers]
+  <span>this_mr:</span> [aggregate reports for one closed survey]
+  <span>depends_on:</span> [SURVEY-41 supplies group membership]
+  <span>later:</span> [dashboard redesign]
 <span>requirements:</span>
   - <span>id:</span> REQ-01
     <span>origin:</span> explicit
-    <span>source:</span> PAY-42
-    <span>rule:</span> Only the owner can cancel before processing starts.
+    <span>source:</span> SURVEY-42
+    <span>rule:</span> Show counts and exact means for authorized, safe groups.
   - <span>id:</span> REQ-02
     <span>origin:</span> explicit
-    <span>source:</span> DEC-01
-    <span>rule:</span> Later occurrences keep their original schedule.
+    <span>source:</span> SURVEY-42
+    <span>rule:</span> Suppress results with fewer than five respondents.
 <span>invariants:</span>
   - <span>id:</span> INV-01
     <span>origin:</span> explicit
-    <span>source:</span> PAY-42
-    <span>rule:</span> A successfully cancelled occurrence never executes.
+    <span>source:</span> SURVEY-42
+    <span>rule:</span> Never return individual scores to any reporting role.
   - <span>id:</span> INV-02
-    <span>origin:</span> derived
-    <span>source:</span> INV-01
-    <span>rule:</span> Concurrent execution and cancellation cannot both succeed.
+    <span>origin:</span> explicit
+    <span>source:</span> DEC-01
+    <span>rule:</span> No role can uniquely infer a score from reports and known rosters.
 <span>acceptance:</span>
   - <span>id:</span> AC-01
     <span>covers:</span> [REQ-01, REQ-02, INV-01]
-    <span>given:</span> An owner has two scheduled charges.
-    <span>when:</span> The owner cancels the first.
-    <span>then:</span> The first never runs and the second stays scheduled.
+    <span>given:</span> A safe five-person group and a separate group of four.
+    <span>when:</span> An authorized manager requests both reports.
+    <span>then:</span> Show only the count and mean for the safe group of five.
   - <span>id:</span> AC-02
-    <span>covers:</span> [REQ-01]
-    <span>given:</span> Processing has started.
-    <span>when:</span> The owner attempts cancellation.
-    <span>then:</span> Reject the request and preserve the payment state.
-<span>constraints:</span> [Keep existing payment history readable.]
-<span>non_goals:</span> [Refunds, cancelling a series]
-<span>open_questions:</span> [&quot;Which message should a repeat caller see?&quot;]</code></pre></div>
-<p>The two version numbers do different jobs. A change to the record format affects <code>schema_version</code>. A new agreement about what customers can do changes <code>revision</code>. The question at the end is unresolved. It doesn’t invalidate what the team agreed about May, and it doesn’t give a reviewer grounds to insist on particular wording.</p>
+    <span>covers:</span> [INV-02]
+    <span>given:</span> All six respond and five are in London.
+    <span>when:</span> A manager requests both exact means in either order.
+    <span>then:</span> Withhold enough information to protect the sixth score.
+<span>constraints:</span> [Publish only exact aggregates, no administrator bypass]
+<span>non_goals:</span> [Individual performance assessment, arbitrary filter combinations]
+<span>open_questions:</span> [&quot;How should we explain a withheld report?&quot;]</code></pre></div>
+<p>The two version numbers do different jobs. A change to the record format affects <code>schema_version</code>. The clarification about what viewers can infer changes <code>revision</code>. The open question about wording leaves the anonymity promise in force.</p>
 <p>A parser can tell us if a field is missing. It cannot tell us whether the product owner ever agreed to the sentence inside it. That distinction matters even more when the author of the code is also the agent filling out the record.</p>
 <h2 id="we-thought-we-had-solved-it"><small>06 / 12</small>We thought we had solved it</h2>
-<p>Give a reviewer that YAML and they can catch the missing May payment. They can also accept a design that differs from the initial sketch. For a while, this seemed sufficient.</p>
-<p>Then we played out another part of the conversation. Suppose the team is trying to prevent the payment worker and the customer from winning a race against each other.</p>
-<p><strong>Agent</strong> — “We agreed on a separate lock service yesterday. Should I add it to the deployment?”</p>
-<p><strong>Developer</strong> — “I checked the payment store this morning. It already rejects writes against an old version. Let’s use that instead. I’d rather handle a retry than operate another service.”</p>
-<p><strong>Agent</strong> — “Does the background worker check the same version?”</p>
+<p>Give a reviewer that YAML and they can catch the London problem. For a while, this seemed sufficient.</p>
+<p>Then we played out a different part of the conversation. The team has to decide what goes into the reporting menu.</p>
+<p><strong>Agent</strong> — “We planned to reuse the analytics panel. It lets managers combine location, job title and department. Are we keeping it?”</p>
+<p><strong>Developer</strong> — “I’d drop the custom filters. We considered adding noise, but customers need exact figures. Let’s give managers a predefined list of groups instead. At least we can review the combinations.”</p>
+<p><strong>Agent</strong> — “Has someone checked that the groups on that list are safe together?”</p>
 <p><strong>Developer</strong> — “I think so. We should check.”</p>
-<p>The requirement hasn’t changed. A cancelled charge must never execute. Yet something valuable just happened. The team reversed a decision, accepted a cost and revealed an assumption that could make the new approach unsafe.</p>
-<p>If we put “use version checks” in the intent, we turn a design choice into a product requirement. If we leave it in the conversation, tomorrow’s reviewer might spend half an hour arguing for the service the developer already considered. Worse, they might overlook the only question in that exchange that still needs an answer.</p>
+<p>The product promise hasn’t changed. Yet the developer has reversed a choice, accepted a cost and revealed an assumption worth testing.</p>
+<p>If we put “use a predefined list” in the intent, we turn the developer’s preferred solution into a product requirement. If we leave it in the conversation, a reviewer may spend half an hour proposing the analytics component the team already considered. Worse, they may overlook the question nobody answered.</p>
 <h2 id="the-decision-log"><small>07 / 12</small>The decision log</h2>
 <blockquote class="definition"><small>Decision log</small>
 <p>A selective record of consequential decisions made during the development of a change, capturing the context in which they arose, the rationale behind them, and the implications they carry for the resulting implementation.</p>
@@ -344,21 +368,21 @@ footer a{float:none;display:block;margin-bottom:14px}}
 <p>Our test for including an entry is simple. Would a future reviewer reasonably question this choice, suggest an alternative we already considered, or misunderstand the change without this context?</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" role="img" aria-labelledby="decisions-title decisions-desc" style="background:#f5f5f5">
 <title id="decisions-title">Only one reversal changes the agreement</title>
-<desc id="decisions-desc">The product decision changes the intent revision. A later engineering decision replaces a lock service while the concurrency rule stays fixed.</desc>
+<desc id="decisions-desc">A product clarification changes the intent revision. Switching from unrestricted filters to a catalog changes the approach while INV-02 stays fixed.</desc>
 <defs><marker id="decisions-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
 <text x="28" y="39" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#bf4520">PRODUCT  /  DEC-01</text>
-<text x="28" y="87" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">Whole series</text>
+<text x="28" y="87" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">One report</text>
 <path d="M247 79H378" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#decisions-tip)"/>
-<text x="410" y="87" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#bf4520">One occurrence</text>
+<text x="410" y="87" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#bf4520">All available reports</text>
 <text x="410" y="123" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Update intent to revision 2</text>
 <text x="28" y="207" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#2d3142">ENGINEERING  /  DEC-02 → DEC-03</text>
-<text x="28" y="255" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">Lock service</text>
+<text x="28" y="255" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">Custom filters</text>
 <path d="M247 247H378" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#decisions-tip)"/>
-<text x="410" y="255" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">Version check</text>
+<text x="410" y="255" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="27" text-anchor="start" fill="#2d3142">Fixed catalog</text>
 <text x="410" y="291" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="start" fill="#4f5d75">Keep INV-02 unchanged</text>
 <path d="M28 169H732" fill="none" stroke="#bfc0c0" stroke-width="1"/>
-</svg><figcaption>Figure 5. Two changes of mind have different consequences for the agreement.</figcaption></figure>
-<p>The payment story contains two kinds of reversal. Changing the unit of cancellation requires a new intent revision. Keep the previous wording and identify who authorized the change. Switching concurrency mechanisms leaves the product agreement intact. Keep the rejected option and its cost so a reviewer can challenge the choice on its merits.</p>
+</svg><figcaption>Figure 5. Clarifying the privacy promise changes intent. Choosing a menu changes the design.</figcaption></figure>
+<p>Expanding the guarantee from one report to everything a viewer can learn requires a new intent revision. Keep the previous wording and identify who authorized the clarification. Switching to a smaller catalog leaves that guarantee intact. Keep the reason for the switch and the cost to managers who now have fewer ways to explore results.</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -396,43 +420,43 @@ footer a{float:none;display:block;margin-bottom:14px}}
 <p>A deliberately deferred feature belongs here if the reason matters to the review. A limitation that changes the promised behavior also needs to appear in intent. Leave out routine renames, abandoned debugging paths and anything sensitive. If nobody explained a decision, preserve the gap. A plausible explanation supplied after the fact is particularly hard for a reviewer to detect.</p>
 <div class="listing"><div>decisions.yaml<button type="button" class="copy" aria-live="polite">Copy YAML</button></div>
 <pre tabindex="0"><code><span>schema_version:</span> 1
-<span>change:</span> PAY-42
+<span>change:</span> SURVEY-42
 <span>intent_revision:</span> 2
 <span>decisions:</span>
   - <span>id:</span> DEC-01
     <span>kind:</span> scope_change
     <span>status:</span> accepted
     <span>authority:</span> product owner
-    <span>source:</span> Planning clarification for PAY-42
-    <span>previous:</span> Revision 1 covered the entire series.
-    <span>decision:</span> Cancel only the selected occurrence.
-    <span>rationale:</span> Customers need to skip one charge and keep the rest.
-    <span>affects:</span> [REQ-02, AC-01]
+    <span>source:</span> Planning clarification for SURVEY-42
+    <span>previous:</span> Revision 1 considered each report in isolation.
+    <span>decision:</span> Protect scores across all reports available to a viewer.
+    <span>rationale:</span> A manager can compare totals using known team rosters.
+    <span>affects:</span> [INV-02, AC-02]
   - <span>id:</span> DEC-02
     <span>kind:</span> technical
     <span>status:</span> superseded
     <span>authority:</span> developer
-    <span>decision:</span> Introduce a separate lock service.
-    <span>rationale:</span> Serialize competing requests.
+    <span>decision:</span> Reuse the unrestricted analytics filters.
+    <span>rationale:</span> Let managers explore results with existing controls.
     <span>superseded_by:</span> DEC-03
-    <span>affects:</span> [INV-02]
+    <span>affects:</span> [REQ-01, INV-02]
   - <span>id:</span> DEC-03
     <span>kind:</span> technical
     <span>status:</span> accepted
     <span>authority:</span> developer
-    <span>decision:</span> Use the existing version check.
-    <span>rationale:</span> Avoid another service dependency.
-    <span>alternatives:</span> [Separate lock service]
-    <span>trade_off:</span> Conflicts may require a retry.
-    <span>assumption:</span> Every execution path checks the same version.
-    <span>affects:</span> [INV-02]
+    <span>decision:</span> Limit reports to predefined groups.
+    <span>rationale:</span> A finite catalog makes combinations easier to review.
+    <span>alternatives:</span> [Unrestricted filters, noisy averages]
+    <span>trade_off:</span> Fewer breakdowns. Noise conflicts with exact reporting.
+    <span>assumption:</span> The approved catalog is safe when viewed together.
+    <span>affects:</span> [REQ-01, INV-02]
   - <span>id:</span> DEC-04
     <span>kind:</span> question
     <span>status:</span> open
     <span>authority:</span> unassigned
-    <span>question:</span> Which message should a repeat caller see?
-    <span>affects:</span> [REQ-01]</code></pre></div>
-<p>Read DEC-03 one more time. An agent summarizing this discussion might easily write “Every path checks the same version.” The difference between that sentence and “We assume every path checks the same version” is one of the strongest arguments for keeping this record. It tells the reviewer where to look next.</p>
+    <span>question:</span> How should we explain a withheld report?
+    <span>affects:</span> [REQ-02, INV-02]</code></pre></div>
+<p>Read DEC-03 one more time. An agent could easily summarize it as “The catalog has been checked for unsafe combinations.” The developer said, “I think so.” That small difference could change where the reviewer spends their next ten minutes.</p>
 <h2 id="finding-a-home-for-the-two-records"><small>08 / 12</small>Finding a home for the two records</h2>
 <p>YAML answers a question about representation. We still have to choose where to put it. We went back and forth on this, particularly over whether intent would get lost in the prose of an MR description.</p>
 <p>A description can contain a marked section that a tool extracts reliably, provided the tool checks the boundaries and refuses ambiguous input. A separate file makes the boundary easier to see, but now a reviewer has to be able to fetch it. Neither choice prevents somebody from replacing the text after review.</p>
@@ -482,15 +506,15 @@ footer a{float:none;display:block;margin-bottom:14px}}
 </tr>
 </tbody>
 </table></div>
-<p>The decisive question for us was who would look for these records, and when. During review, everyone has the MR open. Months later, an engineer investigating why the code preserves May can follow the change back to that same MR. Neither reader benefits much from a new storage service.</p>
+<p>The decisive question for us was who would look for these records, and when. During review, everyone has the MR open. Months later, an engineer investigating why managers can’t freely combine filters can follow the change back to that same MR. Neither reader benefits much from a new storage service.</p>
 <p>For a GitHub pilot, we’d put intent in a marked YAML block in the pull request body and link to one updateable decision comment. A stable comment is a <a href="https://github.com/marocchino/sticky-pull-request-comment">familiar pattern</a>. On GitLab we’d also consider a <a href="https://docs.gitlab.com/api/project_markdown_uploads/">project upload</a> for intent and an <a href="https://docs.gitlab.com/api/notes/">MR note</a> for decisions. Intent changes on agreement. Decisions can accumulate several times in an afternoon.</p>
 <p>There’s a limit to this convenience. An editable comment is weak evidence of past approval. If the team needs an immutable audit trail, the choice changes. Even in a pilot, the reviewer should be able to see which version they read and know when it has changed.</p>
-<p>Once the MR merges, we can stop maintaining its records. If, a year later, the business decides to offer whole-series cancellation, this MR will still explain why May was preserved at the time. A decision that governs future systems deserves a different home, such as a maintained architecture decision record.</p>
+<p>Once the MR merges, we can stop maintaining its records. If the company negotiates a different reporting contract next year, the old MR will still explain why the team rejected noisy averages at the time. A decision governing future systems deserves a different home, such as a maintained architecture decision record.</p>
 <h2 id="how-little-can-we-ask-of-the-engineer"><small>09 / 12</small>How little can we ask of the engineer?</h2>
 <p>Imagine finishing a planning session and being asked to retype everything into two templates. Most of us would put that off until the end of the day. By then, the final implementation would look inevitable and the other options would be hard to remember.</p>
 <p>So we’d like the engineer’s first interaction with the proposed <code>/mr-context</code> skill to look something like this.</p>
 <blockquote>
-<p>I found two meanings of “cancel.” PAY-42 says the whole series. In planning, the product owner narrowed this to one occurrence. I’ve drafted the API change so April is skipped and May stays scheduled. The dashboard is separate. Is that the agreement?</p>
+<p>SURVEY-42 mentions a five-response minimum. In planning, the product owner also ruled out learning a score by comparing reports. I’ve included both rules for every reporting role and kept the dashboard redesign separate. Is that the agreement?</p>
 </blockquote>
 <p>That is a question worth answering. The developer doesn’t need to know what we called the YAML fields.</p>
 <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" role="img" aria-labelledby="workflow-title workflow-desc" style="background:#f5f5f5">
@@ -520,51 +544,60 @@ footer a{float:none;display:block;margin-bottom:14px}}
 </svg><figcaption>Figure 6. The engineer supplies judgment at the point where the sources disagree.</figcaption></figure>
 <p>In <strong>capture</strong> mode, use what’s available. That might be a Jira ticket, an approved spec, or just a conversation. Before there’s an MR, keep a private draft outside tracked files, tied to the repository and a stable change identifier. If the work moves machines, a local draft can be lost. An authorized draft MR can carry a sanitized copy across that handoff.</p>
 <p>In <strong>update</strong> mode, record a decision near the point it’s made. Show only material changes to the agreement for confirmation. A skill can tell an agent what to extract when invoked. Continuous capture requires support from the host, such as a hook before a conversation is compacted. Until that exists, running the skill at a handoff is an honest starting point.</p>
-<p>In <strong>publish</strong> mode, show what will be shared and with whom. A private ticket can contain customer names or commercially sensitive reasons that have no place in a public PR. Keep a safe summary, check authorization, and preserve any human edits. If two people run the command, the second should find the existing records, detect conflicting edits and avoid a duplicate comment.</p>
-<p>And if someone first invokes the skill after coding? Reconstruct what the surviving sources support. Mark an interpretation based solely on the diff as a draft and ask the author to confirm it. A tool cannot recover the missing sentence about May from a conversation it never saw.</p>
+<p>In <strong>publish</strong> mode, show what will be shared and with whom. A private ticket can contain real survey responses or identifiable group rosters that have no place in a public PR. Keep a safe summary, check authorization, and preserve any human edits. If two people run the command, the second should find the existing records, detect conflicting edits and avoid a duplicate comment.</p>
+<p>And if someone first invokes the skill after coding? Reconstruct what the surviving sources support. Mark an interpretation based solely on the diff as a draft and ask the author to confirm it. A tool cannot recover the missing sentence about comparisons from a conversation it never saw.</p>
 <h2 id="could-a-better-briefing-make-a-worse-reviewer"><small>10 / 12</small>Could a better briefing make a worse reviewer?</h2>
-<p>Consider a reviewer who opens the decision log first. An experienced developer has already thought through the payment race. They chose the store’s existing version check. It’s tempting to read the diff looking for that check, find it in the cancellation handler and move on.</p>
-<p>So let’s change the order. Give the reviewer intent first. Ask what would have to happen for a customer to see “cancelled” and still be charged. Follow the worker that actually moves the money.</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="race-title race-desc" style="background:#f5f5f5">
-<title id="race-title">Can a worker act on an old read?</title>
-<desc id="race-desc">A worker reads a scheduled charge before cancellation, then sends it to the provider after cancellation succeeds.</desc>
-<defs><marker id="race-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
-<rect x="27" y="15" width="182" height="57" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
-<text x="118" y="51" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">Worker</text>
-<path d="M118 72V352" fill="none" stroke="#bfc0c0" stroke-width="1.8" stroke-dasharray="6 6"/>
-<rect x="290" y="15" width="182" height="57" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
-<text x="381" y="51" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">Store</text>
-<path d="M381 72V352" fill="none" stroke="#bfc0c0" stroke-width="1.8" stroke-dasharray="6 6"/>
-<rect x="551" y="15" width="182" height="57" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
-<text x="642" y="51" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">Customer</text>
-<path d="M642 72V352" fill="none" stroke="#bfc0c0" stroke-width="1.8" stroke-dasharray="6 6"/>
-<text x="249.5" y="123" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Read schedule</text>
-<path d="M118 136H375" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#race-tip)"/>
-<text x="511.5" y="190" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Cancel April</text>
-<path d="M642 203H387" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#race-tip)"/>
-<text x="511.5" y="257" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Success</text>
-<path d="M381 270H636" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#race-tip)"/>
-<circle cx="118" cy="338" r="7" fill="#bf4520"/>
-<text x="141" y="345" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="23" text-anchor="start" fill="#bf4520">Worker submits the earlier snapshot</text>
-</svg><figcaption>Figure 7. A possible failure trace. The cancellation handler can be correct in isolation while the worker acts on an earlier read.</figcaption></figure>
-<p>If the worker can submit an earlier snapshot without checking again, a successful version check on the cancellation write won’t settle the issue. Now read DEC-03. The assumption is exactly the one we need to investigate. The decision log also tells us why asking for a new lock service would be premature.</p>
+<p>Consider a reviewer who opens the decision log first. An experienced developer considered the disclosure risk and chose a fixed catalog. The reviewer checks that users can’t create custom filters, sees that the choices are predefined and moves on.</p>
+<p>So let’s change the order. Read the intent first. Before consulting the rationale, try to break the guarantee. The obvious fix for our opening example is to check every pair of nested groups for a difference of one. Would that be enough?</p>
+<p>Imagine a different team of eleven. Five people work in London, five in Bristol and one remotely. Everyone responded. The manager sees an exact mean of 8 for the team, 8 for London and 9 for Bristol. Neither city differs from the full team by one person. Each city leaves six people outside its group.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" role="img" aria-labelledby="three-reports-title three-reports-desc" style="background:#f5f5f5">
+<title id="three-reports-title">Three reports expose the eleventh score</title>
+<desc id="three-reports-desc">Three totals isolate one score. The whole team contributes 88 points, London 40 and Bristol 45, leaving 3 for the remote respondent.</desc>
+<defs><marker id="three-reports-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<text x="380" y="34" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">ALL ELEVEN RESPONDENTS</text>
+<text x="380" y="80" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="31" text-anchor="middle" fill="#2d3142">11 × 8 = 88 points</text>
+<path d="M50 123V106H710V123" fill="none" stroke="#4f5d75" stroke-width="1.8"/>
+<circle cx="80" cy="151" r="7" fill="#2d3142"/>
+<circle cx="140" cy="151" r="7" fill="#2d3142"/>
+<circle cx="200" cy="151" r="7" fill="#2d3142"/>
+<circle cx="260" cy="151" r="7" fill="#2d3142"/>
+<circle cx="320" cy="151" r="7" fill="#2d3142"/>
+<circle cx="380" cy="151" r="7" fill="#2d3142"/>
+<circle cx="440" cy="151" r="7" fill="#2d3142"/>
+<circle cx="500" cy="151" r="7" fill="#2d3142"/>
+<circle cx="560" cy="151" r="7" fill="#2d3142"/>
+<circle cx="620" cy="151" r="7" fill="#2d3142"/>
+<circle cx="680" cy="151" r="7" fill="#bf4520"/>
+<path d="M57 176v10h286v-10" fill="none" stroke="#2d3142" stroke-width="1.8"/>
+<text x="200.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">London</text>
+<text x="200.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">5 × 8 = 40</text>
+<path d="M357 176v10h286v-10" fill="none" stroke="#2d3142" stroke-width="1.8"/>
+<text x="500.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Bristol</text>
+<text x="500.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">5 × 9 = 45</text>
+<path d="M657 176v10h46v-10" fill="none" stroke="#bf4520" stroke-width="1.8"/>
+<text x="680.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#bf4520">Remote</text>
+<text x="680.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#bf4520">1 × ?</text>
+<path d="M30 282H730" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="380" y="329" font-family="Geist Mono,monospace" font-weight="600" font-size="31" text-anchor="middle" fill="#bf4520">88 − 40 − 45 = 3</text>
+</svg><figcaption>Figure 7. A check of nested pairs misses the combination of three reports.</figcaption></figure>
+<p>The manager can still calculate <strong>88 − 40 − 45 = 3</strong>. Now read DEC-03. The finite catalog makes combinations easier to inspect. It gives us no evidence that anyone inspected this one. Even disjoint groups deserve scrutiny. On a ten-point scale, a group average of ten tells the viewer how every member answered.</p>
 <p>A useful review comment might read like this.</p>
 <blockquote>
-<p><strong>INV-02</strong> — The worker appears to read the payment before cancellation and submit it later. Where does it ensure that a successful cancellation still prevents submission? DEC-03 depends on that check. I can see it in the API handler, but I haven’t found it on the worker path.</p>
+<p><strong>INV-02</strong> — Can the same manager see the team total and both city breakdowns? For eleven respondents split 5, 5 and 1, those three reports reveal the last person’s score. DEC-03 assumes the catalog is safe together. Where do we check that combination?</p>
 </blockquote>
 <p>This gives the author a specific question to answer. It leaves them free to show an existing safeguard or propose a different solution.</p>
 <p>For repeatable reviews, record the commit identifier and a digest of each record the reviewer actually saw. Revisit affected findings when any input changes. A digest can tell us that text differs from a trusted copy. It can’t establish who approved it.</p>
-<p>We don’t yet know whether this sequence improves reviews. We’d compare fresh reviewers on the same changes with four briefings — the usual diff and repository, then intent alone as extra context, decisions alone, and both together. We’d also vary when reviewers see the decisions. Include cases with a missing requirement, an alternative but valid design and a confidently stated assumption that’s wrong. Count missed defects, false alarms, redundant suggestions, author interruptions, time and cost. A quieter review that misses the race would be a poor result.</p>
+<p>We don’t yet know whether this sequence improves reviews. We’d compare fresh reviewers on the same changes with four briefings — the usual diff and repository, then intent alone as extra context, decisions alone, and both together. We’d also vary when reviewers see the decisions. Include cases with a missing requirement, an alternative but valid design and a confidently stated assumption that’s wrong. Count missed defects, false alarms, redundant suggestions, author interruptions, time and cost. A quieter review that misses the disclosure would be a poor result.</p>
 <h2 id="the-part-were-leaving-out"><small>11 / 12</small>The part we’re leaving out</h2>
-<p>There’s a fourth question a reviewer could reasonably ask. What evidence do we have that the cancellation works?</p>
-<p>Maybe the developer ran a concurrency experiment locally. Maybe the provider’s sandbox was unavailable. A CI result might already answer part of the question, while an experiment described only in conversation could vanish. Each piece of evidence has a different lifetime, and a passing result on yesterday’s commit may say very little about today’s.</p>
+<p>There’s a fourth question a reviewer could reasonably ask. What evidence do we have that this catalog protects employees?</p>
+<p>Maybe the developer ran a local experiment on synthetic rosters. Maybe the test data lacked a team split across multiple locations. A CI result might already answer part of the question, while an experiment described only in conversation could vanish. Each piece of evidence has a different lifetime, and a passing result on yesterday’s catalog may say very little about today’s.</p>
 <p>For now, <strong>we’re capturing only intent and the decision log</strong>. The implementation already travels through Git. Reviewers should still inspect code, run tests and use available evidence. We’re deferring the design of a separate verification record until we understand how much the first two records help. Otherwise we’d have three new things to maintain and little idea which one made the difference.</p>
-<h2 id="back-to-may"><small>12 / 12</small>Back to May</h2>
-<p>Return to the opening review. The code is identical. The test still passes. This time the reviewer has REQ-02 and can see why a more recent clarification supersedes the old ticket.</p>
-<p>The most useful comment on the whole MR might be a single sentence.</p>
-<p><strong>“Can we advance the clock one more month?”</strong></p>
-<p>That question doesn’t demand a particular architecture. It doesn’t require reading an hour of conversation. It follows directly from knowing what the customer meant by <em>cancel</em>.</p>
-<p>Git already lets us follow the line that stopped those payments back to the change that introduced it. We’d like the person who gets there to find the sentence that should have kept May on the calendar.</p>
+<h2 id="back-to-the-sixth-response"><small>12 / 12</small>Back to the sixth response</h2>
+<p>Return to the opening review. The access check is correct. The arithmetic is correct. The four-person test still passes. This time the reviewer knows why the product owner objected to arbitrary filtering and which assumption the team made in choosing the replacement.</p>
+<p>The most useful comment on the whole MR might be a single question.</p>
+<p><strong>“What can the manager learn by opening both?”</strong></p>
+<p>A person filling out a survey has little reason to care whether the reporting code uses a fixed catalog, a custom query or a clever suppression rule. They care whether their manager can work out that they answered five.</p>
+<p>Git can take us back to the line that calculates an average. We’d like the next person who gets there to know what the team promised the person behind it.</p>
 
 </article>
 </main>

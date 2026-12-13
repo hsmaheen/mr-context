@@ -2,9 +2,9 @@
 
 ## [What the Diff Doesn't Tell You](what-the-diff-doesnt-tell-you/article.md)
 
-A customer wants to skip April’s charge. The implementation passes the test. Why does the first sign of trouble arrive in May?
+A manager sees two anonymous feedback reports. Both pass the minimum group size check. How does the manager know the remote employee’s exact score?
 
-An 18-minute essay about preserving intent and consequential decisions across a review. It follows one fictional change through planning, implementation and independent review, including two complete YAML records and seven original illustrations.
+A 20-minute essay about preserving intent and consequential decisions across a review. It follows one fictional change through planning, implementation and independent review, including two complete YAML records and seven original illustrations.
 
 [Read on GitHub](what-the-diff-doesnt-tell-you/article.md) · [HTML file](what-the-diff-doesnt-tell-you/index.html)
 

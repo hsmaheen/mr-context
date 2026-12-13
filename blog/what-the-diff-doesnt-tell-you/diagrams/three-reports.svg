@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" role="img" aria-labelledby="three-reports-title three-reports-desc" style="background:#f5f5f5">
+<title id="three-reports-title">Three reports expose the eleventh score</title>
+<desc id="three-reports-desc">Three totals isolate one score. The whole team contributes 88 points, London 40 and Bristol 45, leaving 3 for the remote respondent.</desc>
+<defs><marker id="three-reports-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<text x="380" y="34" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#4f5d75">ALL ELEVEN RESPONDENTS</text>
+<text x="380" y="80" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="31" text-anchor="middle" fill="#2d3142">11 × 8 = 88 points</text>
+<path d="M50 123V106H710V123" fill="none" stroke="#4f5d75" stroke-width="1.8"/>
+<circle cx="80" cy="151" r="7" fill="#2d3142"/>
+<circle cx="140" cy="151" r="7" fill="#2d3142"/>
+<circle cx="200" cy="151" r="7" fill="#2d3142"/>
+<circle cx="260" cy="151" r="7" fill="#2d3142"/>
+<circle cx="320" cy="151" r="7" fill="#2d3142"/>
+<circle cx="380" cy="151" r="7" fill="#2d3142"/>
+<circle cx="440" cy="151" r="7" fill="#2d3142"/>
+<circle cx="500" cy="151" r="7" fill="#2d3142"/>
+<circle cx="560" cy="151" r="7" fill="#2d3142"/>
+<circle cx="620" cy="151" r="7" fill="#2d3142"/>
+<circle cx="680" cy="151" r="7" fill="#bf4520"/>
+<path d="M57 176v10h286v-10" fill="none" stroke="#2d3142" stroke-width="1.8"/>
+<text x="200.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">London</text>
+<text x="200.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">5 × 8 = 40</text>
+<path d="M357 176v10h286v-10" fill="none" stroke="#2d3142" stroke-width="1.8"/>
+<text x="500.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Bristol</text>
+<text x="500.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">5 × 9 = 45</text>
+<path d="M657 176v10h46v-10" fill="none" stroke="#bf4520" stroke-width="1.8"/>
+<text x="680.0" y="220" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#bf4520">Remote</text>
+<text x="680.0" y="253" font-family="Geist Mono,monospace" font-weight="400" font-size="22" text-anchor="middle" fill="#bf4520">1 × ?</text>
+<path d="M30 282H730" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="380" y="329" font-family="Geist Mono,monospace" font-weight="600" font-size="31" text-anchor="middle" fill="#bf4520">88 − 40 − 45 = 3</text>
+</svg>

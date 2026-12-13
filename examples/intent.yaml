@@ -1,43 +1,43 @@
 schema_version: 1
-change: PAY-42
+change: SURVEY-42
 revision: 2
 status: confirmed
-sources: [PAY-42, DEC-01]
-purpose: Let customers stop one upcoming charge without support.
+sources: [SURVEY-42, DEC-01]
+purpose: Let managers understand sentiment while protecting anonymity.
 scope:
-  actors: [payment owner]
-  this_mr: [cancel one scheduled occurrence via the API]
-  depends_on: [PAY-41 exposes the processing state]
-  later: [customer dashboard]
+  actors: [authorized managers]
+  this_mr: [aggregate reports for one closed survey]
+  depends_on: [SURVEY-41 supplies group membership]
+  later: [dashboard redesign]
 requirements:
   - id: REQ-01
     origin: explicit
-    source: PAY-42
-    rule: Only the owner can cancel before processing starts.
+    source: SURVEY-42
+    rule: Show counts and exact means for authorized, safe groups.
   - id: REQ-02
     origin: explicit
-    source: DEC-01
-    rule: Later occurrences keep their original schedule.
+    source: SURVEY-42
+    rule: Suppress results with fewer than five respondents.
 invariants:
   - id: INV-01
     origin: explicit
-    source: PAY-42
-    rule: A successfully cancelled occurrence never executes.
+    source: SURVEY-42
+    rule: Never return individual scores to any reporting role.
   - id: INV-02
-    origin: derived
-    source: INV-01
-    rule: Concurrent execution and cancellation cannot both succeed.
+    origin: explicit
+    source: DEC-01
+    rule: No role can uniquely infer a score from reports and known rosters.
 acceptance:
   - id: AC-01
     covers: [REQ-01, REQ-02, INV-01]
-    given: An owner has two scheduled charges.
-    when: The owner cancels the first.
-    then: The first never runs and the second stays scheduled.
+    given: A safe five-person group and a separate group of four.
+    when: An authorized manager requests both reports.
+    then: Show only the count and mean for the safe group of five.
   - id: AC-02
-    covers: [REQ-01]
-    given: Processing has started.
-    when: The owner attempts cancellation.
-    then: Reject the request and preserve the payment state.
-constraints: [Keep existing payment history readable.]
-non_goals: [Refunds, cancelling a series]
-open_questions: ["Which message should a repeat caller see?"]
+    covers: [INV-02]
+    given: All six respond and five are in London.
+    when: A manager requests both exact means in either order.
+    then: Withhold enough information to protect the sixth score.
+constraints: [Publish only exact aggregates, no administrator bypass]
+non_goals: [Individual performance assessment, arbitrary filter combinations]
+open_questions: ["How should we explain a withheld report?"]

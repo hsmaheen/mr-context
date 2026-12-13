@@ -2,37 +2,57 @@
 
 *Preserving intent and engineering decisions in agent-driven software development.*
 
-## A perfectly reasonable cancellation
+## The conversation the reviewer never saw
 
-In March, a customer asks to skip April’s payment. In April, the payment doesn’t run. The first sign that anything went wrong arrives in May, when that payment doesn’t run either.
+You’ve spent an hour working through a feature with a coding agent. Halfway through, it asks a question that makes you reconsider the plan. You explain why the obvious solution won’t work. The agent suggests an alternative. You agree, it writes the code, and you open a merge request.
 
-Imagine reviewing the change that made this possible. The title of the merge request reads “Allow customers to cancel scheduled payments.” The code checks that the caller owns the schedule. It refuses to cancel a payment that’s already processing. Otherwise, it marks the schedule as cancelled. The test advances the clock past April’s due date and checks that no money moved.
+Then you ask a second agent to review it.
 
-What would you write in your review?
+That reviewer can read every line of code you changed. **How would it know what made you change your mind?**
 
-![Two payment timelines agree through April. In May the customer expects a charge, while the implementation skips it.](diagrams/two-calendars.svg)
+A good review depends on the answer. Sometimes the most important thing to check is a requirement that came up once, thirty minutes into a conversation. If the author overlooks it, the implementation and the tests can agree perfectly with each other. The reviewer has to spot something missing from both.
 
-*Figure 1. A test that ends in April cannot tell these two outcomes apart.*
+We wanted to know how little of that hour we could carry forward and still give a fresh reviewer a fair shot. We settled on two things worth trying — the **intent** the team agreed on and a **decision log** explaining the choices that shaped the work.
 
-There’s a question hiding in the word *payment*. Did the customer cancel one occurrence or the arrangement that produces all future occurrences? The code gives a very precise answer. The person who asked for the feature gave a different one.
+To see why we need both, take the reviewer’s seat for a moment. The feature on your screen promises anonymous employee feedback.
 
-In this fictional project, the original ticket actually called for cancelling the whole series. During planning, the product owner explained why customers were contacting support. They wanted to skip a month without having to set everything up again. The team changed the scope. Someone said, “Leave the rest of the schedule alone.” Everyone in the conversation understood.
+### The sixth response
 
-Now imagine the implementation agent got that detail wrong. The reviewer never saw the conversation. Even a conscientious reviewer who opened the original ticket might find evidence that the code was right.
+A manager opens the results of an anonymous employee survey. The question is simple. “On a scale of one to ten, how supported do you feel at work?”
 
-That’s the problem we set out to solve.
+All six people on the team answered. The average is 7.5.
+
+The manager switches to the London view. Five responses, average 8. The manager knows the team well. Five people work in London. One works remotely.
+
+What did the remote employee say?
+
+![The same five London responses appear in two groups. Multiplying the exact means by their counts gives totals of 45 and 40. The one remaining response is 5.](diagrams/sixth-response.svg)
+
+*Figure 1. The manager learns an individual score from two reports that each clear the five-person threshold.*
+
+The dashboard never displayed an individual response. Nobody bypassed an access check. The manager used two ordinary views, both available from the same menu.
+
+Now imagine reviewing the code that made this possible. It checks that the manager has access to the group. It suppresses results below five respondents. It returns just a count and an exact mean. The tests cover four people, five people and a manager trying to view someone else’s team. All of them pass.
+
+**Where would you leave a review comment?**
+
+There’s no suspicious line that prints a name next to a score. The disclosure lives in the relationship between two correct calculations. Statisticians call this a *differencing attack*. The trick is that the five London scores, whatever their values, contribute exactly the same amount to both totals. Subtract 40 from 45 and only one score remains.
+
+In our fictional project, someone raised this very concern while planning the feature. By the time the change reached review, that conversation was gone.
 
 ## What the reviewer inherits
 
-We’ll use *merge request*, or MR, for the change under review. On GitHub, that’s a pull request. The reviewer might be a person, an agent, or one followed by the other. In each case, the handoff is surprisingly uneven.
+Look at the same handoff from the author’s side. What could they have put in the merge request (MR), or pull request on GitHub, to help a reviewer spot the disclosure?
 
-The author can remember a product owner correcting a sentence, an engineer pointing out an older consumer, and a proposal abandoned after ten minutes of discussion. The reviewer gets a diff, some surrounding code and whatever made it into the description. A generated summary might say “Cancels the schedule to prevent future charges.” That accurately describes the bug.
+In the original ticket, SURVEY-42, the product owner asked for anonymous feedback reports with a minimum of five responses. An engineer asked whether the existing analytics filters would do. That prompted a clarification. A manager must never be able to reconstruct a person’s score by comparing reports, even when every group is large enough to display.
 
-![Ticket, clarification and implementation feed the author’s work. Only the implementation travels through a diff-only handoff.](diagrams/handoff.svg)
+The author heard that clarification. The reviewer saw a ticket, a diff and a generated summary saying “Enforces the five-response minimum for anonymous reporting.” Every word about the threshold was accurate.
 
-*Figure 2. The change in scope can disappear even when the implementation summary is accurate.*
+![The ticket and code reach the reviewer. The clarification about comparing groups stays in the conversation.](diagrams/handoff.svg)
 
-A skilled reviewer might spot the ambiguity and ask about it. But consider what we’re asking of them. For every plausible interpretation in the code, they have to imagine which other interpretation the team might have agreed on. No amount of access to the changed lines can settle that question.
+*Figure 2. An accurate summary of the implementation can still omit the most important agreement.*
+
+A reviewer familiar with disclosure risks might catch the problem on sight. Another might ask whether an administrator can see smaller groups or whether the scores are rounded. Those are excellent questions. But why make every reviewer rediscover a constraint the team already established?
 
 We need a reference independent of the implementation. Our first thought was to give the reviewer the spec.
 
@@ -40,7 +60,7 @@ We need a reference independent of the implementation. Our first thought was to 
 
 There’s a great deal to like about keeping a specification next to the code. You can see changes in the same review, check out a previous version and assign responsibility for keeping it current. If a team maintains an API contract that other systems rely on, those properties are worth paying for.
 
-Our working document looked different. It included a proposed service, a list of files to inspect, a sketch of a database change and two possible meanings of cancellation. Some of that material had a useful life of about an afternoon. What promise would we be making to the next engineer who found the document a year later?
+Our working document looked different. It included a sketch of the dashboard, a proposed database query, a list of filters, and two competing ideas about how much flexibility managers needed. Some of that material had a useful life of about an afternoon. What promise would we be making to the next engineer who found the document a year later?
 
 [Birgitta Böckeler’s comparison of spec-driven tools](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) gave us language for the distinction. A team can write a spec first, keep it as an anchor for future work, or go further and treat it as the source from which software is generated. [Spec Kit](https://github.com/github/spec-kit/blob/main/spec-driven.md) explores evolving specifications. [OpenSpec](https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md) separates the description of the current system from archived changes. Each approach asks the team to decide what should remain authoritative.
 
@@ -50,119 +70,123 @@ Our working document looked different. It included a proposed service, a list of
 
 [Lauren’s warning about unstructured text in codebases](https://x.com/poteto/status/2128593148456898836) sharpened another question. What happens when an agent reads all this material? A [study of repository context files](https://arxiv.org/abs/2602.11988) found no general improvement in coding task success and reported higher inference costs. It studied agents implementing changes. Whether a reviewer benefits from the agreement for one specific change remains an open question.
 
-We’d been treating two decisions as one. We can preserve why a team made a change without routinely loading that history into every future agent’s context. For our payment example, the reviewer needs the sentence about May. They can manage without the abandoned database sketch.
+We’d been treating two decisions as one. We can preserve why a team made a change without routinely loading that history into every future agent’s context. For our survey, the reviewer needs the sentence about comparing groups. They can manage without the abandoned database sketch.
 
 ## What exactly is intent?
 
 > A description of the problem being solved, the desired observable behavior, and the boundaries within which that behavior must hold, independent of how it is implemented.
 
-Each part earns its place. The **problem** is that customers have to call support to skip a payment. If we give them a form that opens a support ticket, we’ve added a cancellation button and left the problem intact. The **observable behavior** is that April’s charge goes away. The **boundary** is that May’s charge stays put.
+Each part earns its place. The **problem** is that managers need candid feedback and employees need to trust the survey. The **observable behavior** is that an authorized manager sees a count and an exact mean for a safe group. The **boundary** is what that same manager can learn by going back to the menu and choosing another report.
 
-Implementation independence protects the reviewer’s freedom to accept a good alternative. One engineer might store a skipped date. Another might create individual occurrences in advance and cancel a single row. If both preserve the agreement, a reviewer needs a separate engineering reason to prefer one.
+Suppose an agent responded to the privacy concern by suppressing every result. It would protect the sixth employee beautifully. It would also make the product useless. Capturing the positive outcome alongside the constraint gives a reviewer grounds to reject that solution, too.
+
+Implementation independence leaves room for different designs. One team could offer a small set of carefully checked reports. Another could support a larger set and withhold unsafe combinations. Each would have to show that its approach protects individuals and still gives managers useful information.
 
 Here’s the question we use when extracting intent from a plan.
 
 **If we replaced the entire implementation tomorrow, would this requirement still need to hold?**
 
-![A plan divides into a durable outcome, skip April and keep May, and a replaceable approach, setting a flag on one row.](diagrams/intent.svg)
+![A plan splits into the obligation to protect scores across reports and one approach, a fixed menu of groups.](diagrams/intent.svg)
 
 *Figure 4. A single sentence in the plan can contain both a promise and a possible design.*
 
-Sometimes a technical detail survives that question. A partner may require an existing wire format. A database index suggested to improve response time usually doesn’t survive it. If a latency budget was actually agreed, preserve the budget and its measurement conditions. Let the implementer choose the index.
+Sometimes a technical constraint survives that question. In this fictional company the contract requires exact published averages. Adding random noise to those averages would break that agreement. A dropdown menu, on the other hand, is replaceable. It belongs in the design discussion.
 
 ## Seven questions behind a small record
 
-We started with acceptance criteria. They’re concrete, easy to discuss and often already available in the ticket. In our example, “Given a scheduled charge, when its owner cancels it, then it never executes” sounds like a perfectly useful criterion. It still lets the faulty implementation through.
+We started with acceptance criteria. They’re concrete, easy to discuss and often already in the ticket. Try reviewing the opening example against three of them. Suppress four responses. Release a safe group of five. Never display an individual row.
 
-Adding May to the example fixes that particular blind spot. A general rule about preserving later occurrences also covers June, a customer cancelling a different month, and schedules whose next date hasn’t been generated yet. We want the reviewer to have both the example and the rule that makes it useful.
+Our faulty implementation passes all three. Adding a test for the London comparison catches this particular error. But what about a team spread across three offices? A general rule gives the reviewer a reason to keep exploring after the example passes.
 
 | Dimension | Question | What it uncovers in this change |
 | --- | --- | --- |
-| Purpose | What problem should disappear? | The customer can skip a charge without support. |
-| Scope | Who can do what in this MR? | The owner uses the API. The dashboard follows later. |
-| Behavior | What should succeed or fail? | Refuse cancellation once processing starts. |
-| Invariants | What must hold across every path? | A successfully cancelled charge never executes. |
-| Acceptance | Which example would distinguish two solutions? | April is skipped and May stays scheduled. |
-| Constraints | What must remain compatible? | Existing payment history stays readable. |
-| Non-goals | What have we deliberately excluded? | Refunds and cancelling the whole series. |
+| Purpose | What do people need? | Managers can understand sentiment and employees can answer candidly. |
+| Scope | Which people and reports are in play? | Authorized viewers of one closed survey. The dashboard redesign comes later. |
+| Behavior | What should a manager see? | Counts and exact means for safe groups. Suppression below five respondents. |
+| Invariants | What must hold across all permitted views? | No direct disclosure or unique reconstruction of a score, even for administrators. |
+| Acceptance | What would distinguish two solutions? | Request both the team and London views, in either order. |
+| Constraints | Which limits bind the design? | Published figures must be exact. |
+| Non-goals | What are we deliberately excluding? | Individual performance reviews and arbitrary filter combinations. |
 
-These are prompts for reading the spec. A one-line correction may need only a rule and an example. A feature spanning three MRs needs extra care. A reviewer looking at the API should know the processing state comes from an earlier change and the dashboard belongs to a later one. Otherwise a correct review of the whole feature becomes an unfair review of this MR.
+These are prompts for reading the spec. A small change may need only a rule and an example. Here the scope deserves special care. We assume the manager knows the group rosters and that each employee answers once in a closed survey. We want to prevent a viewer from deducing an exact score from that knowledge and the reports they can access. A claim about every possible outside source of information would go much further than this agreement.
 
-We also need to say how we know each rule. Our ticket explicitly says a successfully cancelled charge never executes. From that we can derive that two concurrent attempts to cancel and execute the same charge cannot both succeed. If they did, the original promise would be false. We can’t use the same reasoning to require an email receipt. That might be a good product idea. It needs a decision.
+We also need to say how we know each rule. The five-person minimum comes from the ticket. The rule about reconstruction comes from the product owner’s clarification. Both are **explicit**. It would be a mistake to mark the second rule as a logical consequence of the first. Our opening example proves otherwise.
+
+One implication we *can* derive is that the order of the requests cannot justify disclosing both totals. Subtraction works whichever report the manager opened first. By contrast, we can’t deduce the exact wording that should appear in place of a withheld report. That remains a question.
 
 ### Why YAML?
 
-A paragraph would explain April and May perfectly well. We wanted a reviewing agent to be able to point to the same rule as a developer, link an example to it and detect when a new revision changed the agreement. Stable identifiers and a small common structure buy us that. We chose YAML because people can read the result in a review without much punctuation. JSON could represent the same information.
+A paragraph would explain the London comparison perfectly well. We wanted a reviewing agent to be able to point to the same rule as a developer, link an example to it and detect when a new revision changed the agreement. Stable identifiers and a small common structure buy us that. We chose YAML because people can read the result in a review without much punctuation. JSON could represent the same information.
 
-Here’s the confirmed record for our fictional ticket, PAY-42. Notice the source of the second requirement. The original ticket alone couldn’t support it.
+Here’s the confirmed agreement for SURVEY-42. Notice where the second invariant comes from. The ticket alone couldn’t support it.
 
 ```yaml
 schema_version: 1
-change: PAY-42
+change: SURVEY-42
 revision: 2
 status: confirmed
-sources: [PAY-42, DEC-01]
-purpose: Let customers stop one upcoming charge without support.
+sources: [SURVEY-42, DEC-01]
+purpose: Let managers understand sentiment while protecting anonymity.
 scope:
-  actors: [payment owner]
-  this_mr: [cancel one scheduled occurrence via the API]
-  depends_on: [PAY-41 exposes the processing state]
-  later: [customer dashboard]
+  actors: [authorized managers]
+  this_mr: [aggregate reports for one closed survey]
+  depends_on: [SURVEY-41 supplies group membership]
+  later: [dashboard redesign]
 requirements:
   - id: REQ-01
     origin: explicit
-    source: PAY-42
-    rule: Only the owner can cancel before processing starts.
+    source: SURVEY-42
+    rule: Show counts and exact means for authorized, safe groups.
   - id: REQ-02
     origin: explicit
-    source: DEC-01
-    rule: Later occurrences keep their original schedule.
+    source: SURVEY-42
+    rule: Suppress results with fewer than five respondents.
 invariants:
   - id: INV-01
     origin: explicit
-    source: PAY-42
-    rule: A successfully cancelled occurrence never executes.
+    source: SURVEY-42
+    rule: Never return individual scores to any reporting role.
   - id: INV-02
-    origin: derived
-    source: INV-01
-    rule: Concurrent execution and cancellation cannot both succeed.
+    origin: explicit
+    source: DEC-01
+    rule: No role can uniquely infer a score from reports and known rosters.
 acceptance:
   - id: AC-01
     covers: [REQ-01, REQ-02, INV-01]
-    given: An owner has two scheduled charges.
-    when: The owner cancels the first.
-    then: The first never runs and the second stays scheduled.
+    given: A safe five-person group and a separate group of four.
+    when: An authorized manager requests both reports.
+    then: Show only the count and mean for the safe group of five.
   - id: AC-02
-    covers: [REQ-01]
-    given: Processing has started.
-    when: The owner attempts cancellation.
-    then: Reject the request and preserve the payment state.
-constraints: [Keep existing payment history readable.]
-non_goals: [Refunds, cancelling a series]
-open_questions: ["Which message should a repeat caller see?"]
+    covers: [INV-02]
+    given: All six respond and five are in London.
+    when: A manager requests both exact means in either order.
+    then: Withhold enough information to protect the sixth score.
+constraints: [Publish only exact aggregates, no administrator bypass]
+non_goals: [Individual performance assessment, arbitrary filter combinations]
+open_questions: ["How should we explain a withheld report?"]
 ```
 
-The two version numbers do different jobs. A change to the record format affects `schema_version`. A new agreement about what customers can do changes `revision`. The question at the end is unresolved. It doesn’t invalidate what the team agreed about May, and it doesn’t give a reviewer grounds to insist on particular wording.
+The two version numbers do different jobs. A change to the record format affects `schema_version`. The clarification about what viewers can infer changes `revision`. The open question about wording leaves the anonymity promise in force.
 
 A parser can tell us if a field is missing. It cannot tell us whether the product owner ever agreed to the sentence inside it. That distinction matters even more when the author of the code is also the agent filling out the record.
 
 ## We thought we had solved it
 
-Give a reviewer that YAML and they can catch the missing May payment. They can also accept a design that differs from the initial sketch. For a while, this seemed sufficient.
+Give a reviewer that YAML and they can catch the London problem. For a while, this seemed sufficient.
 
-Then we played out another part of the conversation. Suppose the team is trying to prevent the payment worker and the customer from winning a race against each other.
+Then we played out a different part of the conversation. The team has to decide what goes into the reporting menu.
 
-**Agent** — “We agreed on a separate lock service yesterday. Should I add it to the deployment?”
+**Agent** — “We planned to reuse the analytics panel. It lets managers combine location, job title and department. Are we keeping it?”
 
-**Developer** — “I checked the payment store this morning. It already rejects writes against an old version. Let’s use that instead. I’d rather handle a retry than operate another service.”
+**Developer** — “I’d drop the custom filters. We considered adding noise, but customers need exact figures. Let’s give managers a predefined list of groups instead. At least we can review the combinations.”
 
-**Agent** — “Does the background worker check the same version?”
+**Agent** — “Has someone checked that the groups on that list are safe together?”
 
 **Developer** — “I think so. We should check.”
 
-The requirement hasn’t changed. A cancelled charge must never execute. Yet something valuable just happened. The team reversed a decision, accepted a cost and revealed an assumption that could make the new approach unsafe.
+The product promise hasn’t changed. Yet the developer has reversed a choice, accepted a cost and revealed an assumption worth testing.
 
-If we put “use version checks” in the intent, we turn a design choice into a product requirement. If we leave it in the conversation, tomorrow’s reviewer might spend half an hour arguing for the service the developer already considered. Worse, they might overlook the only question in that exchange that still needs an answer.
+If we put “use a predefined list” in the intent, we turn the developer’s preferred solution into a product requirement. If we leave it in the conversation, a reviewer may spend half an hour proposing the analytics component the team already considered. Worse, they may overlook the question nobody answered.
 
 ## The decision log
 
@@ -172,11 +196,11 @@ The word *selective* does a lot of work. Tools like [Entire](https://github.com/
 
 Our test for including an entry is simple. Would a future reviewer reasonably question this choice, suggest an alternative we already considered, or misunderstand the change without this context?
 
-![The product decision changes the intent revision. A later engineering decision replaces a lock service while the concurrency rule stays fixed.](diagrams/decisions.svg)
+![A product clarification changes the intent revision. Switching from unrestricted filters to a catalog changes the approach while INV-02 stays fixed.](diagrams/decisions.svg)
 
-*Figure 5. Two changes of mind have different consequences for the agreement.*
+*Figure 5. Clarifying the privacy promise changes intent. Choosing a menu changes the design.*
 
-The payment story contains two kinds of reversal. Changing the unit of cancellation requires a new intent revision. Keep the previous wording and identify who authorized the change. Switching concurrency mechanisms leaves the product agreement intact. Keep the rejected option and its cost so a reviewer can challenge the choice on its merits.
+Expanding the guarantee from one report to everything a viewer can learn requires a new intent revision. Keep the previous wording and identify who authorized the clarification. Switching to a smaller catalog leaves that guarantee intact. Keep the reason for the switch and the cost to managers who now have fewer ways to explore results.
 
 | What happened | What the log should say |
 | --- | --- |
@@ -191,45 +215,45 @@ A deliberately deferred feature belongs here if the reason matters to the review
 
 ```yaml
 schema_version: 1
-change: PAY-42
+change: SURVEY-42
 intent_revision: 2
 decisions:
   - id: DEC-01
     kind: scope_change
     status: accepted
     authority: product owner
-    source: Planning clarification for PAY-42
-    previous: Revision 1 covered the entire series.
-    decision: Cancel only the selected occurrence.
-    rationale: Customers need to skip one charge and keep the rest.
-    affects: [REQ-02, AC-01]
+    source: Planning clarification for SURVEY-42
+    previous: Revision 1 considered each report in isolation.
+    decision: Protect scores across all reports available to a viewer.
+    rationale: A manager can compare totals using known team rosters.
+    affects: [INV-02, AC-02]
   - id: DEC-02
     kind: technical
     status: superseded
     authority: developer
-    decision: Introduce a separate lock service.
-    rationale: Serialize competing requests.
+    decision: Reuse the unrestricted analytics filters.
+    rationale: Let managers explore results with existing controls.
     superseded_by: DEC-03
-    affects: [INV-02]
+    affects: [REQ-01, INV-02]
   - id: DEC-03
     kind: technical
     status: accepted
     authority: developer
-    decision: Use the existing version check.
-    rationale: Avoid another service dependency.
-    alternatives: [Separate lock service]
-    trade_off: Conflicts may require a retry.
-    assumption: Every execution path checks the same version.
-    affects: [INV-02]
+    decision: Limit reports to predefined groups.
+    rationale: A finite catalog makes combinations easier to review.
+    alternatives: [Unrestricted filters, noisy averages]
+    trade_off: Fewer breakdowns. Noise conflicts with exact reporting.
+    assumption: The approved catalog is safe when viewed together.
+    affects: [REQ-01, INV-02]
   - id: DEC-04
     kind: question
     status: open
     authority: unassigned
-    question: Which message should a repeat caller see?
-    affects: [REQ-01]
+    question: How should we explain a withheld report?
+    affects: [REQ-02, INV-02]
 ```
 
-Read DEC-03 one more time. An agent summarizing this discussion might easily write “Every path checks the same version.” The difference between that sentence and “We assume every path checks the same version” is one of the strongest arguments for keeping this record. It tells the reviewer where to look next.
+Read DEC-03 one more time. An agent could easily summarize it as “The catalog has been checked for unsafe combinations.” The developer said, “I think so.” That small difference could change where the reviewer spends their next ten minutes.
 
 ## Finding a home for the two records
 
@@ -247,13 +271,13 @@ A description can contain a marked section that a tool extracts reliably, provid
 | Object storage | Independent access and retention policies. | Another service to secure, fund and operate. |
 | Separate repository | Native history without adding application files. | Two sets of access rights and changes to coordinate. |
 
-The decisive question for us was who would look for these records, and when. During review, everyone has the MR open. Months later, an engineer investigating why the code preserves May can follow the change back to that same MR. Neither reader benefits much from a new storage service.
+The decisive question for us was who would look for these records, and when. During review, everyone has the MR open. Months later, an engineer investigating why managers can’t freely combine filters can follow the change back to that same MR. Neither reader benefits much from a new storage service.
 
 For a GitHub pilot, we’d put intent in a marked YAML block in the pull request body and link to one updateable decision comment. A stable comment is a [familiar pattern](https://github.com/marocchino/sticky-pull-request-comment). On GitLab we’d also consider a [project upload](https://docs.gitlab.com/api/project_markdown_uploads/) for intent and an [MR note](https://docs.gitlab.com/api/notes/) for decisions. Intent changes on agreement. Decisions can accumulate several times in an afternoon.
 
 There’s a limit to this convenience. An editable comment is weak evidence of past approval. If the team needs an immutable audit trail, the choice changes. Even in a pilot, the reviewer should be able to see which version they read and know when it has changed.
 
-Once the MR merges, we can stop maintaining its records. If, a year later, the business decides to offer whole-series cancellation, this MR will still explain why May was preserved at the time. A decision that governs future systems deserves a different home, such as a maintained architecture decision record.
+Once the MR merges, we can stop maintaining its records. If the company negotiates a different reporting contract next year, the old MR will still explain why the team rejected noisy averages at the time. A decision governing future systems deserves a different home, such as a maintained architecture decision record.
 
 ## How little can we ask of the engineer?
 
@@ -261,7 +285,7 @@ Imagine finishing a planning session and being asked to retype everything into t
 
 So we’d like the engineer’s first interaction with the proposed `/mr-context` skill to look something like this.
 
-> I found two meanings of “cancel.” PAY-42 says the whole series. In planning, the product owner narrowed this to one occurrence. I’ve drafted the API change so April is skipped and May stays scheduled. The dashboard is separate. Is that the agreement?
+> SURVEY-42 mentions a five-response minimum. In planning, the product owner also ruled out learning a score by comparing reports. I’ve included both rules for every reporting role and kept the dashboard redesign separate. Is that the agreement?
 
 That is a question worth answering. The developer doesn’t need to know what we called the YAML fields.
 
@@ -273,48 +297,50 @@ In **capture** mode, use what’s available. That might be a Jira ticket, an app
 
 In **update** mode, record a decision near the point it’s made. Show only material changes to the agreement for confirmation. A skill can tell an agent what to extract when invoked. Continuous capture requires support from the host, such as a hook before a conversation is compacted. Until that exists, running the skill at a handoff is an honest starting point.
 
-In **publish** mode, show what will be shared and with whom. A private ticket can contain customer names or commercially sensitive reasons that have no place in a public PR. Keep a safe summary, check authorization, and preserve any human edits. If two people run the command, the second should find the existing records, detect conflicting edits and avoid a duplicate comment.
+In **publish** mode, show what will be shared and with whom. A private ticket can contain real survey responses or identifiable group rosters that have no place in a public PR. Keep a safe summary, check authorization, and preserve any human edits. If two people run the command, the second should find the existing records, detect conflicting edits and avoid a duplicate comment.
 
-And if someone first invokes the skill after coding? Reconstruct what the surviving sources support. Mark an interpretation based solely on the diff as a draft and ask the author to confirm it. A tool cannot recover the missing sentence about May from a conversation it never saw.
+And if someone first invokes the skill after coding? Reconstruct what the surviving sources support. Mark an interpretation based solely on the diff as a draft and ask the author to confirm it. A tool cannot recover the missing sentence about comparisons from a conversation it never saw.
 
 ## Could a better briefing make a worse reviewer?
 
-Consider a reviewer who opens the decision log first. An experienced developer has already thought through the payment race. They chose the store’s existing version check. It’s tempting to read the diff looking for that check, find it in the cancellation handler and move on.
+Consider a reviewer who opens the decision log first. An experienced developer considered the disclosure risk and chose a fixed catalog. The reviewer checks that users can’t create custom filters, sees that the choices are predefined and moves on.
 
-So let’s change the order. Give the reviewer intent first. Ask what would have to happen for a customer to see “cancelled” and still be charged. Follow the worker that actually moves the money.
+So let’s change the order. Read the intent first. Before consulting the rationale, try to break the guarantee. The obvious fix for our opening example is to check every pair of nested groups for a difference of one. Would that be enough?
 
-![A worker reads a scheduled charge before cancellation, then sends it to the provider after cancellation succeeds.](diagrams/race.svg)
+Imagine a different team of eleven. Five people work in London, five in Bristol and one remotely. Everyone responded. The manager sees an exact mean of 8 for the team, 8 for London and 9 for Bristol. Neither city differs from the full team by one person. Each city leaves six people outside its group.
 
-*Figure 7. A possible failure trace. The cancellation handler can be correct in isolation while the worker acts on an earlier read.*
+![Three totals isolate one score. The whole team contributes 88 points, London 40 and Bristol 45, leaving 3 for the remote respondent.](diagrams/three-reports.svg)
 
-If the worker can submit an earlier snapshot without checking again, a successful version check on the cancellation write won’t settle the issue. Now read DEC-03. The assumption is exactly the one we need to investigate. The decision log also tells us why asking for a new lock service would be premature.
+*Figure 7. A check of nested pairs misses the combination of three reports.*
+
+The manager can still calculate **88 − 40 − 45 = 3**. Now read DEC-03. The finite catalog makes combinations easier to inspect. It gives us no evidence that anyone inspected this one. Even disjoint groups deserve scrutiny. On a ten-point scale, a group average of ten tells the viewer how every member answered.
 
 A useful review comment might read like this.
 
-> **INV-02** — The worker appears to read the payment before cancellation and submit it later. Where does it ensure that a successful cancellation still prevents submission? DEC-03 depends on that check. I can see it in the API handler, but I haven’t found it on the worker path.
+> **INV-02** — Can the same manager see the team total and both city breakdowns? For eleven respondents split 5, 5 and 1, those three reports reveal the last person’s score. DEC-03 assumes the catalog is safe together. Where do we check that combination?
 
 This gives the author a specific question to answer. It leaves them free to show an existing safeguard or propose a different solution.
 
 For repeatable reviews, record the commit identifier and a digest of each record the reviewer actually saw. Revisit affected findings when any input changes. A digest can tell us that text differs from a trusted copy. It can’t establish who approved it.
 
-We don’t yet know whether this sequence improves reviews. We’d compare fresh reviewers on the same changes with four briefings — the usual diff and repository, then intent alone as extra context, decisions alone, and both together. We’d also vary when reviewers see the decisions. Include cases with a missing requirement, an alternative but valid design and a confidently stated assumption that’s wrong. Count missed defects, false alarms, redundant suggestions, author interruptions, time and cost. A quieter review that misses the race would be a poor result.
+We don’t yet know whether this sequence improves reviews. We’d compare fresh reviewers on the same changes with four briefings — the usual diff and repository, then intent alone as extra context, decisions alone, and both together. We’d also vary when reviewers see the decisions. Include cases with a missing requirement, an alternative but valid design and a confidently stated assumption that’s wrong. Count missed defects, false alarms, redundant suggestions, author interruptions, time and cost. A quieter review that misses the disclosure would be a poor result.
 
 ## The part we’re leaving out
 
-There’s a fourth question a reviewer could reasonably ask. What evidence do we have that the cancellation works?
+There’s a fourth question a reviewer could reasonably ask. What evidence do we have that this catalog protects employees?
 
-Maybe the developer ran a concurrency experiment locally. Maybe the provider’s sandbox was unavailable. A CI result might already answer part of the question, while an experiment described only in conversation could vanish. Each piece of evidence has a different lifetime, and a passing result on yesterday’s commit may say very little about today’s.
+Maybe the developer ran a local experiment on synthetic rosters. Maybe the test data lacked a team split across multiple locations. A CI result might already answer part of the question, while an experiment described only in conversation could vanish. Each piece of evidence has a different lifetime, and a passing result on yesterday’s catalog may say very little about today’s.
 
 For now, **we’re capturing only intent and the decision log**. The implementation already travels through Git. Reviewers should still inspect code, run tests and use available evidence. We’re deferring the design of a separate verification record until we understand how much the first two records help. Otherwise we’d have three new things to maintain and little idea which one made the difference.
 
-## Back to May
+## Back to the sixth response
 
-Return to the opening review. The code is identical. The test still passes. This time the reviewer has REQ-02 and can see why a more recent clarification supersedes the old ticket.
+Return to the opening review. The access check is correct. The arithmetic is correct. The four-person test still passes. This time the reviewer knows why the product owner objected to arbitrary filtering and which assumption the team made in choosing the replacement.
 
-The most useful comment on the whole MR might be a single sentence.
+The most useful comment on the whole MR might be a single question.
 
-**“Can we advance the clock one more month?”**
+**“What can the manager learn by opening both?”**
 
-That question doesn’t demand a particular architecture. It doesn’t require reading an hour of conversation. It follows directly from knowing what the customer meant by *cancel*.
+A person filling out a survey has little reason to care whether the reporting code uses a fixed catalog, a custom query or a clever suppression rule. They care whether their manager can work out that they answered five.
 
-Git already lets us follow the line that stopped those payments back to the change that introduced it. We’d like the person who gets there to find the sentence that should have kept May on the calendar.
+Git can take us back to the line that calculates an average. We’d like the next person who gets there to know what the team promised the person behind it.

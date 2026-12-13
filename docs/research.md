@@ -16,3 +16,7 @@ Use the same historical or seeded changes with independent human labels. Include
 Compare baseline, intent only, decisions only and both. For both, also vary when decisions become visible. Score missed requirements found, technical defects, false positives, redundant suggestions, human agreement, cost and latency. Measure author effort and unsupported requirements introduced during extraction. Reject any design that hides serious defects through deference to an accepted decision.
 
 Open questions include how much context reviewers need, who can authorize changes, what survives session loss and which hosting surfaces teams can trust. A separate verification evidence artifact remains deferred.
+
+## A concrete pilot case
+
+Use synthetic SURVEY-42 data. Seed a defect that checks the five-response minimum for each report but allows a viewer to compare the exact totals of the full team and its five London members. Include a second case with different group names and sizes to test whether reviewers generalize beyond the example. Count a finding when the reviewer explains who can derive which individual score and why. Include a safe case where the second disclosure is prevented, plus a broken implementation that suppresses every report. A successful reviewer should also notice lost utility.

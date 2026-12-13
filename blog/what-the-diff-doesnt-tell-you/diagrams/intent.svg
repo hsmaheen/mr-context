@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="intent-title intent-desc" style="background:#f5f5f5">
 <title id="intent-title">Extract the outcome from the plan</title>
-<desc id="intent-desc">A plan divides into a durable outcome, skip April and keep May, and a replaceable approach, setting a flag on one row.</desc>
+<desc id="intent-desc">A plan splits into the obligation to protect scores across reports and one approach, a fixed menu of groups.</desc>
 <defs><marker id="intent-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
-<text x="380" y="43" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="middle" fill="#2d3142">“Flag the April row so May stays scheduled.”</text>
+<text x="380" y="43" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="29" text-anchor="middle" fill="#2d3142">“Use a fixed menu to protect scores across reports.”</text>
 <path d="M380 70V111H194V153" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#intent-tip)"/>
 <path d="M380 111H566V153" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#intent-tip)"/>
 <rect x="24" y="159" width="340" height="145" rx="4" stroke="#bf4520" stroke-width="1.7" fill="#f5f5f5"/>
 <text x="194" y="192" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#bf4520">INTENT</text>
-<text x="194" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#bf4520">Keep May scheduled</text>
+<text x="194" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#bf4520">Protect individual scores</text>
 <text x="194" y="274" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="19" text-anchor="middle" fill="#4f5d75">Required across designs</text>
 <rect x="396" y="159" width="340" height="145" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
 <text x="566" y="192" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="middle" fill="#2d3142">APPROACH</text>
-<text x="566" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#2d3142">Flag one row</text>
+<text x="566" y="236" font-family="Instrument Serif,Georgia,serif" font-weight="400" font-size="25" text-anchor="middle" fill="#2d3142">Offer a fixed menu</text>
 <text x="566" y="274" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="19" text-anchor="middle" fill="#4f5d75">Replaceable design</text>
 </svg>

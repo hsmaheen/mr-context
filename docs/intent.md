@@ -15,10 +15,10 @@ A working spec may include sketches, file names, tasks and dead ends. Extract th
 | YAML field | Meaning |
 | --- | --- |
 | schema_version, change, revision, status | Format version, shared change key, positive intent revision and draft or confirmed state. A schema change differs from a product decision. |
-| sources, purpose | References to accessible inputs and the outcome for the user. A request that still needs support approval fails a self-service goal. |
-| scope | Actors, responsibility of this MR, dependencies and follow-up work. Review an API change without demanding the later dashboard. |
+| sources, purpose | References to accessible inputs and the outcome for the user. Suppressing every report protects scores but leaves managers without feedback. |
+| scope | Actors, responsibility of this MR, dependencies and follow-up work. Review aggregate reporting without demanding a later dashboard redesign. |
 | requirements | Individually addressable behaviors, including refusals and failure states. |
-| invariants | Properties that hold across paths, timing and retries. |
+| invariants | Properties that hold across groups, roles and request order. |
 | acceptance | Given/when/then examples with covers links to rules. |
 | constraints | Existing behavior to preserve, compatibility, accessibility, privacy or measurable limits where required. |
 | non_goals | Explicit exclusions. A deferred capability does not prohibit all related code. |
@@ -26,7 +26,11 @@ A working spec may include sketches, file names, tasks and dead ends. Extract th
 
 ## Why examples alone can mislead
 
-“If I cancel the first payment, it never runs” is a useful scenario. A reviewer can still miss a worker executing the payment at the same instant. The general rule INV-01 also applies during races. INV-02 is a necessary implication. Neither rule mandates locks. Conversely, sending email is plausible but does not follow from cancellation.
+“Suppress any report with fewer than five respondents” is concrete and easy to test. A manager can still compare six responses averaging 7.5 with a known subset of five averaging 8. The difference in totals gives the sixth score, 45 − 40 = 5. Both reports meet the threshold. Neither returns a row for an individual.
+
+SURVEY-42 distinguishes direct disclosure (INV-01) from unique reconstruction using permitted reports and known rosters (INV-02). The product owner explicitly added the latter in DEC-01. It does not logically follow from a five-person minimum. A necessary implication of INV-02 is that reversing the order of these two requests cannot make the disclosure acceptable.
+
+Apply the rule to every reporting role. Preserve useful exact aggregates where safe. Withholding everything would miss the purpose. A predefined catalog is one candidate implementation, never proof of anonymity. Even a single exact mean at the maximum possible score can reveal every response. This fictional scope covers one closed survey, known membership and scores the viewer can deduce with certainty. It makes no general claim about privacy against arbitrary outside information.
 
 ## Extraction rules
 

@@ -42,11 +42,15 @@ def flow(key,labels,roles):
 
 slide('Design proposal','Review the change<br>against <em>the promise.</em>',
       '<p class="lead">How a merge request can carry the intent behind a feature<br>and the decisions that shaped it.</p>'+note('A field guide for developers and reviewing agents'),True)
-slide('The missing requirement','“Cancel my next payment.”',
-      rows(('The agreement','Skip one charge. Keep the rest of the schedule intact.'),
-           ('The implementation','The customer clicks Cancel. The entire series stops.'),
-           ('The blind spot','A test for the next charge passes. A reviewer reading only the diff may never ask about the following month.'))+
-      note('A requirement that disappears before coding may leave no trace in the diff.'))
+slide('The handoff','The conversation the reviewer missed',
+      rows(('Planning','An agent asks whether a five-person minimum is enough. You agree that managers must never infer a score by comparing reports.'),
+           ('Implementation','The dashboard hides small groups. Every individual report passes its tests.'),
+           ('Review','A fresh agent sees the threshold check in the diff. Where would it find the promise about comparisons?'))+
+      note('Carry the agreed outcome and the decisions that shaped it into review.'))
+figures=Path('blog/what-the-diff-doesnt-tell-you/diagrams')
+slide('Anonymous feedback','What did the remote employee say?',
+      (figures/'sixth-response.svg').read_text()+
+      note('All six answered. The manager knows the roster. Both reports clear the minimum of five.'))
 slide('The model','What should reach the reviewer?',
       diagram('model','Three inputs to one review','Intent, decisions and the diff give the reviewer distinct evidence.',
       ''.join(node(4,5+i*110,306,a,b)+line(f'M310 {52+i*110}H{470+i*48}V162H788') for i,(a,b) in enumerate([('Intent','What must hold?'),('Decision log','Why this choice?'),('Code and diff','What actually happens?')]))+node(795,115,320,'Independent review','Compare and challenge'))+
@@ -54,26 +58,26 @@ slide('The model','What should reach the reviewer?',
 slide('Intent • definition','What counts as intent?',
       '<p class="lead">The problem, observable outcome and boundaries that define a correct change.</p>'+
       rows(('Architecture test','Would this rule survive a complete rewrite? Two different solutions can satisfy the same intent.'),
-           ('Binding constraint','Preserve a contracted API or a required latency budget. A suggested database index is a design choice.'))+
+           ('Binding constraint','The contract requires exact averages. The team can choose how to limit unsafe comparisons.'))+
       note('The planning spec can expire once its agreement is captured.'))
 slide('Intent • contents','Seven questions for the author',
       rows(('Purpose','Which problem should disappear, and for whom?'),('Scope','Which actors, dependencies and part of the feature belong to this MR?'),
-           ('Behavior','What should succeed, fail or change state?'),('Invariants','What must hold even under retries or races?'),
+           ('Behavior','What should succeed, fail or change state?'),('Invariants','What must hold across every combination of reports?'),
            ('Acceptance','Which concrete examples demonstrate the rules?'),('Constraints','What existing behavior or binding limits must survive?'),('Non-goals','Which adjacent requests are deliberately excluded?')))
 slide('Intent • boundaries','What can we safely infer?',
-      rows(('Explicit · INV-01','A successfully cancelled charge never executes. The approved ticket says so.'),
-           ('Derived · INV-02','Execution and cancellation cannot both succeed in a race. Otherwise INV-01 fails.'),
-           ('Open · DEC-04','What message should a repeat caller see? The agreement says nothing about it.'))+
-      note('One acceptance example cannot cover every timing. A general rule lets reviewers reason beyond the example.'))
+      rows(('Explicit · INV-02','The product owner requires anonymity across reports. The five-person rule alone cannot guarantee it.'),
+           ('Derived · AC-02','Reversing the order of requests cannot justify disclosing both totals. The same subtraction works.'),
+           ('Open · DEC-04','How should we explain a withheld report? The wording remains open. The privacy guarantee still applies.'))+
+      note('A concrete example illustrates one combination. The invariant invites the reviewer to try others.'))
 slide('Decisions • definition','Which choices deserve a record?',
       '<p class="lead">Keep a choice when knowing its rationale could change what a reviewer asks, challenges or recommends.</p>'+
       rows(('Keep','Scope clarifications, rejected alternatives, trade-offs, assumptions, limitations, deferred work and unresolved questions.'),
            ('Leave out','Routine renames, private reasoning, raw transcripts, secrets and abandoned debugging paths.'))+
       note('Capture the stated reason while the conversation is still available.'))
 slide('Decisions • history','A change of mind leaves a trail',
-      rows(('DEC-01 · scope','The product owner narrows series cancellation to one charge. Keep revision 1 in history. Confirm revision 2 and update REQ-02.'),
-           ('DEC-02 → DEC-03','The developer replaces a lock service with a version check to avoid a dependency. Conflicts may require retries.'),
-           ('Still uncertain','Does every worker check the version? An accepted decision can rest on an unverified assumption.'))+
+      rows(('DEC-01 · scope','The product owner extends the agreement from isolated reports to everything a viewer can infer. Revision 2 adds INV-02.'),
+           ('DEC-02 → DEC-03','The developer replaces custom filters with predefined groups. Managers lose flexibility. The catalog is easier to inspect.'),
+           ('Still uncertain','Can someone combine the approved groups to reconstruct one response? A decision can rest on an untested assumption.'))+
       note('Record who decided, what changed, why, and which rules are affected.'))
 slide('Workflow','One entry point for the engineer',
       flow('workflow',[('Extract','Spec, Jira, chat'),('Confirm','Intent revision'),('Implement','Log decisions'),('Review','Intent + diff first')],['AGENT','HUMAN','PAIR','REVIEWER'])+
@@ -90,21 +94,24 @@ slide('Workflow • storage','The records travel with the MR',
            ('After merge','Retain history with the change. Retire local drafts. Promote lasting architecture policy separately.'))+
       note('An external store adds access and retention work. Start with the host the team already uses.'))
 slide('Independent review','Read the rationale second',
-      rows(('01   Check intent','Map requirements to evidence and omissions. Exclude the later dashboard from the API review.'),
-           ('02   Inspect code','Trace the race through the background worker. Record technical concerns before reading the author’s justification.'),
-           ('03   Challenge','Read DEC-03. If a worker bypasses the version check, report the risk to INV-02. Ask about DEC-04 separately.'))+
+      rows(('01   Check intent','Look for direct disclosures and combinations that reveal a score. Check that safe groups still receive useful results.'),
+           ('02   Inspect code','Can one manager access the team report and both city reports? Try a roster split into groups of five, five and one.'),
+           ('03   Challenge','DEC-03 limits the menu. It cannot prove every available combination is safe. Check its assumption against INV-02.'))+
       note('Bind findings to the head SHA and both record digests. Recheck after changes. A hash cannot prove approval.'))
+slide('Independent review','What happens with three reports?',
+      (figures/'three-reports.svg').read_text()+
+      note('No city differs from the team by just one person. Combining three reports still reveals the remote score.'))
 slide('Evidence','Will more context actually help?',
       rows(('Prior work','OpenSpec records design choices. Entire links sessions to commits. Sticky comments keep updates in one place.'),
            ('Reason for caution','The AGENTS.md study examined coding tasks. Whether targeted review context helps remains an open question.'),
            ('Pilot','Compare the same diffs with neither record, each alone and both. Measure omissions caught, false alarms, cost, author effort and bias.'))+
       note('Sources and study limits are in docs/research.md. A separate verification record is deferred.'))
-slide('Pilot','Can a fresh reviewer catch<br>the missing <em>second month?</em>',
-      '<p class="lead">Start with one skill, two records and a known omission.<br>Keep what measurably improves the review.</p>'+note('Appendix follows · Complete YAML examples for PAY-42'),True)
-for name,cut in [('intent',21),('decisions',18)]:
+slide('Pilot','What can a manager learn<br>by opening <em>both?</em>',
+      '<p class="lead">Start with one skill, two records and a known omission.<br>Keep what measurably improves the review.</p>'+note('Appendix follows · Complete YAML examples for SURVEY-42'),True)
+for name,cut in [('intent',20),('decisions',18)]:
     lines=Path(f'examples/{name}.yaml').read_text().splitlines()
     for part,block in enumerate([lines[:cut],lines[cut:]],1):
-        slide('YAML appendix  /  PAY-42',f'{name}.yaml <em>· {part} of 2</em>',
+        slide('YAML appendix  /  SURVEY-42',f'{name}.yaml <em>· {part} of 2</em>',
               '<pre>'+escape(chr(10).join(block))+'</pre>')
 css=Path('slides/theme.css').read_text()
 out='''<!doctype html><html lang="en"><head><meta charset="utf-8">

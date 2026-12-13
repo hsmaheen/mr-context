@@ -22,10 +22,10 @@ In [decisions.yaml](../examples/decisions.yaml), schema_version identifies the f
 
 An open question has no invented rationale. An assumption remains challengeable even inside an accepted decision. Keep IDs stable and avoid recycling them. If a retired rule was removed, reference its earlier revision explicitly in the history.
 
-## Three moments in PAY-42
+## Three moments in SURVEY-42
 
-1. **Scope changes.** The product owner narrows series cancellation to one occurrence. DEC-01 records the old agreement and why it changed. Revision 2 adds the rule preserving future payments. The reviewer can distinguish deliberate removal from accidental omission.
-2. **Implementation changes.** DEC-03 replaces DEC-02. Reusing a version check avoids another service but might require retries. INV-02 stays unchanged. Check whether the background worker actually participates.
-3. **Uncertainty remains.** DEC-04 asks about repeat calls. Ask for a decision if the answer affects correctness. A missing message preference alone cannot support a defect report.
+1. **Scope changes.** The product owner clarifies that anonymity must survive comparisons. DEC-01 adds INV-02 and AC-02 to revision 2. The original five-person threshold remains in force.
+2. **Implementation changes.** DEC-03 replaces unrestricted filters with predefined groups. A smaller catalog is easier to inspect but limits exploration. Adding noise was considered and conflicts with exact reporting. Verify the assumption that the groups are safe together.
+3. **Uncertainty remains.** DEC-04 asks what a manager sees when a report is withheld. The wording is open. The obligation to protect responses still applies, including to any clues in the explanation.
 
 Keep the active summary short and preserve superseded entries in history. During review amend the same record. After merge, decisions usually stay with the change. Promote a lasting cross-system policy to an architecture decision record only when future work needs to follow it.

@@ -24,3 +24,9 @@ Read the previous records first. Record only consequential choices. Separate pro
 Require explicit publication authority and a known target. Redact sensitive details and check visibility. Validate unique IDs, source links, covers, affects, supersession and matching change and revision. Flag open questions and block claims of confirmed intent without approval. If tooling or permission is missing return a ready-to-paste preview.
 
 Use the host strategy in ../../docs/workflow.md. On GitHub use one marked intent YAML block in the PR body and one trusted-author decisions comment. Preserve unrelated text, detect concurrent edits and avoid duplicates. Fetch both records back and compare them to the preview. Report links, missing context and failures accurately. Never merge, delete or publish transcripts as part of this skill.
+
+## Calibration example
+
+In SURVEY-42, the ticket says to suppress reports below five responses. A product owner later forbids inferring any one score by comparing permitted reports and known rosters. Record that explicit clarification and its source. Keep the developer’s proposal to use predefined groups separate from the requirement. Mark it accepted only on evidence of agreement.
+
+A useful review question is whether the team and its London subset can both be viewed. Six responses averaging 7.5 and five averaging 8 disclose the sixth score of 5, even if both groups are predefined. Use synthetic data in previews. Never publish real survey answers or identifying rosters.
