@@ -1,0 +1,43 @@
+schema_version: 1
+change: PAY-42
+revision: 2
+status: confirmed
+sources: [PAY-42, DEC-01]
+purpose: Let customers stop one upcoming charge without support.
+scope:
+  actors: [payment owner]
+  this_mr: [cancel one scheduled occurrence via the API]
+  depends_on: [PAY-41 exposes the processing state]
+  later: [customer dashboard]
+requirements:
+  - id: REQ-01
+    origin: explicit
+    source: PAY-42
+    rule: Only the owner can cancel before processing starts.
+  - id: REQ-02
+    origin: explicit
+    source: DEC-01
+    rule: Later occurrences keep their original schedule.
+invariants:
+  - id: INV-01
+    origin: explicit
+    source: PAY-42
+    rule: A successfully cancelled occurrence never executes.
+  - id: INV-02
+    origin: derived
+    source: INV-01
+    rule: Concurrent execution and cancellation cannot both succeed.
+acceptance:
+  - id: AC-01
+    covers: [REQ-01, REQ-02, INV-01]
+    given: An owner has two scheduled charges.
+    when: The owner cancels the first.
+    then: The first never runs and the second stays scheduled.
+  - id: AC-02
+    covers: [REQ-01]
+    given: Processing has started.
+    when: The owner attempts cancellation.
+    then: Reject the request and preserve the payment state.
+constraints: [Keep existing payment history readable.]
+non_goals: [Refunds, cancelling a series]
+open_questions: ["Which message should a repeat caller see?"]
