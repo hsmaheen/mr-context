@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" role="img" aria-labelledby="workflow-title workflow-desc" style="background:#f5f5f5">
+<title id="workflow-title">One change across three roles</title>
+<desc id="workflow-desc">The agent drafts from the ticket and chat, the human confirms, the agent records choices and publishes for independent review.</desc>
+<defs><marker id="workflow-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<text x="22" y="78" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#4f5d75">AGENT</text>
+<text x="22" y="202" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#4f5d75">AUTHOR</text>
+<path d="M22 136H738" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<text x="22" y="326" font-family="Geist Mono,monospace" font-weight="500" font-size="17" text-anchor="start" fill="#4f5d75">REVIEWER</text>
+<path d="M22 260H738" fill="none" stroke="#bfc0c0" stroke-width="1"/>
+<rect x="147" y="42" width="150" height="62" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="222.0" y="81" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Draft</text>
+<rect x="230" y="166" width="163" height="62" rx="4" stroke="#bf4520" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="311.5" y="205" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#bf4520">Confirm</text>
+<rect x="419" y="42" width="145" height="62" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="491.5" y="81" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Record</text>
+<rect x="596" y="42" width="139" height="62" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="665.5" y="81" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Publish</text>
+<rect x="539" y="290" width="199" height="62" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="638.5" y="329" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#2d3142">Challenge</text>
+<path d="M257 104V160" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#workflow-tip)"/>
+<path d="M393 197H489V110" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#workflow-tip)"/>
+<path d="M564 73H590" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#workflow-tip)"/>
+<path d="M666 104V284" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#workflow-tip)"/>
+<text x="651" y="205" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="19" text-anchor="end" fill="#4f5d75">MR + context</text>
+</svg>
