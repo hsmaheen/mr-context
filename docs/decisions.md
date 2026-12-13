@@ -1,6 +1,10 @@
 # Decision log
 
-A decision log records choices that change what a reasonable reviewer would judge, challenge or recommend. It captures stated rationale and outcomes. Exclude raw transcripts, private reasoning, credentials, routine edits and failed attempts with no lasting consequence.
+> A selective record of consequential decisions made during the development of a change, capturing the context in which they arose, the rationale behind them, and the implications they carry for the resulting implementation.
+
+It captures stated rationale and outcomes. Exclude raw transcripts, private reasoning, credentials, routine edits and failed attempts with no lasting consequence.
+
+[Read the full story in What the Diff Doesn't Tell You](../blog/what-the-diff-doesnt-tell-you/article.md)
 
 **Selection test** — Would a new reviewer reasonably propose a rejected alternative, misunderstand a trade-off or miss a dependency without this entry?
 

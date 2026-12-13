@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="race-title race-desc" style="background:#f5f5f5">
+<title id="race-title">Can a worker act on an old read?</title>
+<desc id="race-desc">A worker reads a scheduled charge before cancellation, then sends it to the provider after cancellation succeeds.</desc>
+<defs><marker id="race-tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f5d75"/></marker></defs>
+<rect x="27" y="15" width="182" height="57" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="118" y="51" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">Worker</text>
+<path d="M118 72V352" fill="none" stroke="#bfc0c0" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="290" y="15" width="182" height="57" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="381" y="51" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">Store</text>
+<path d="M381 72V352" fill="none" stroke="#bfc0c0" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="551" y="15" width="182" height="57" rx="4" stroke="#2d3142" stroke-width="1.7" fill="#f5f5f5"/>
+<text x="642" y="51" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="22" text-anchor="middle" fill="#2d3142">Customer</text>
+<path d="M642 72V352" fill="none" stroke="#bfc0c0" stroke-width="1.8" stroke-dasharray="6 6"/>
+<text x="249.5" y="123" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Read schedule</text>
+<path d="M118 136H375" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#race-tip)"/>
+<text x="511.5" y="190" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Cancel April</text>
+<path d="M642 203H387" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#race-tip)"/>
+<text x="511.5" y="257" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#2d3142">Success</text>
+<path d="M381 270H636" fill="none" stroke="#4f5d75" stroke-width="1.8" marker-end="url(#race-tip)"/>
+<circle cx="118" cy="338" r="7" fill="#bf4520"/>
+<text x="141" y="345" font-family="Geist,Arial,sans-serif" font-weight="400" font-size="23" text-anchor="start" fill="#bf4520">Worker submits the earlier snapshot</text>
+</svg>

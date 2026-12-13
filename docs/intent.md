@@ -1,6 +1,10 @@
 # Intent
 
-Intent describes the problem, desired observable behavior and boundaries that make this change correct. Two implementations with different architectures should pass the same review if they meet those obligations. Keep a technical choice here only when it is itself binding, such as a contractual protocol. A latency budget can be binding. Adding an index usually belongs in implementation planning.
+> A description of the problem being solved, the desired observable behavior, and the boundaries within which that behavior must hold, independent of how it is implemented.
+
+Two implementations with different architectures should pass the same review if they meet those obligations. Keep a technical choice here only when it is itself binding, such as a contractual protocol. A latency budget can be binding. Adding an index usually belongs in implementation planning.
+
+[Read the full story in What the Diff Doesn't Tell You](../blog/what-the-diff-doesnt-tell-you/article.md)
 
 A working spec may include sketches, file names, tasks and dead ends. Extract the agreement before coding. A reviewer needs enough detail to tell a plausible solution from a correct one. A spec can then finish its job without becoming another document engineers must maintain.
 

@@ -7,7 +7,7 @@ A reviewer can see every line you changed and still miss a requirement you forgo
 
 A developer asks to cancel one payment. The agent implements cancellation for the entire series. The diff might look internally consistent. One sentence in the agreed intent makes the error obvious.
 
-**Start here** · [Presentation](slides/index.html) · [Workflow](docs/workflow.md) · [Agent handoff](HANDOFF.md)
+**Start here** · [What the Diff Doesn't Tell You](blog/what-the-diff-doesnt-tell-you/article.md) · [Offline article](blog/README.md) · [Presentation](slides/index.html) · [Workflow](docs/workflow.md) · [Agent handoff](HANDOFF.md)
 
 Download the HTML with GitHub’s **Download raw file** button and open it locally. The [Reveal.js](https://revealjs.com/) deck works offline. Use arrow keys to navigate and Esc for the overview.
 

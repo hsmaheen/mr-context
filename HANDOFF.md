@@ -2,7 +2,7 @@
 
 ## Where to resume
 
-Start with [the overview](README.md), then read [intent](docs/intent.md), [decisions](docs/decisions.md), [the workflow](docs/workflow.md) and the [portable skill](skills/mr-context/SKILL.md). The project is at the design and manual pilot stage. The HTML deck and example pair are usable. No installed slash command, persistent store, Jira integration, hooks, publishing bot or review enforcement exists yet. The fictional PAY-42 data is safe to use as a fixture.
+Start with the [narrative walkthrough](blog/what-the-diff-doesnt-tell-you/article.md) and [overview](README.md), then read [intent](docs/intent.md), [decisions](docs/decisions.md), [the workflow](docs/workflow.md) and the [portable skill](skills/mr-context/SKILL.md). The project is at the design and manual pilot stage. The HTML deck and example pair are usable. No installed slash command, persistent store, Jira integration, hooks, publishing bot or review enforcement exists yet. The fictional PAY-42 data is safe to use as a fixture.
 
 **Goal** — A reviewer with no planning transcript should catch omitted behavior and understand consequential choices. Engineers should confirm a short summary instead of reauthoring the spec. Verification artifacts are deliberately deferred.
 
@@ -25,3 +25,9 @@ Start with [the overview](README.md), then read [intent](docs/intent.md), [decis
 ## Reproduce checks
 
 From the project root, use Python 3.10+ with PyYAML installed. Run `python3 examples/check.py`. Rebuild via [slide instructions](slides/README.md) after editing examples, and rerun the check. Open slides/index.html offline and inspect every slide, especially SVG labels and the four YAML pages. Check Markdown links and keep the existing MIT license. Treat build.py and theme.css as source and commit the rebuilt index.html alongside edits.
+
+## Long-form article
+
+The 12-chapter essay follows the PAY-42 example from the missing May charge through independent review. The intent definition is the author’s requested wording. Keep it verbatim in docs/intent.md and the article. Keep the decision log definition aligned with docs/decisions.md. Both artifacts are in scope. A separate verification record is deferred. Distinguish proposed host integration from working features.
+
+Read [blog build notes](blog/README.md). Edit article.md first, then run `python3 blog/build.py` and `python3 examples/check.py` at the root. Keep the article and deck YAML examples in sync. The HTML article uses inline SVG and can be opened offline. Validate each figure separately with diagram-design. The complete essay also contains external citations and reader controls, which are outside that skill’s static diagram checks.
